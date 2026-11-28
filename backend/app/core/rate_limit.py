@@ -1,7 +1,10 @@
 """A small in-memory sliding-window rate limiter.
 
-Good enough for one process. With several API replicas the counters must move
-to a shared store such as Redis (see docs/DEVELOPMENT_ROADMAP.md).
+Good enough for one process. On Vercel each function instance keeps its own
+counters, so the limit is per instance, not global: it still slows down brute
+force, but a determined attacker spread across instances gets more attempts.
+A shared store such as Redis (e.g. Upstash) fixes that; see
+docs/DEVELOPMENT_ROADMAP.md.
 """
 
 import time
@@ -10,6 +13,7 @@ from threading import Lock
 
 from fastapi import HTTPException, Request, status
 
+from app.core.client_ip import client_ip
 from app.core.config import get_settings
 
 _hits: dict[str, deque[float]] = defaultdict(deque)
@@ -27,8 +31,7 @@ def rate_limit(name: str, max_requests: int, window_seconds: int):
     def dependency(request: Request) -> None:
         if not get_settings().rate_limit_enabled:
             return
-        client_ip = request.client.host if request.client else "unknown"
-        key = f"{name}:{client_ip}"
+        key = f"{name}:{client_ip(request) or 'unknown'}"
         now = time.monotonic()
         with _lock:
             window = _hits[key]

@@ -24,7 +24,9 @@ from app.services import ai_mentor_service as service
 
 router = APIRouter(prefix="/api/mentor", tags=["mentor"])
 
-MAX_AUDIO_BYTES = 5 * 1024 * 1024
+# Vercel rejects request bodies over 4.5 MB before they reach the app, so keep
+# the limit below that to return a clear, translated error instead.
+MAX_AUDIO_BYTES = 4 * 1024 * 1024
 
 
 def require_voice() -> SarvamClient:

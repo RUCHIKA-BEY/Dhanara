@@ -47,7 +47,7 @@ choice that makes the rest possible.
 | Need | Step |
 |---|---|
 | More API capacity | Run several Uvicorn workers/replicas behind a load balancer |
-| Shared rate limits, caching | Redis (rate limiter, cached module library and localization) |
+| Shared rate limits, caching | Redis, e.g. Upstash on Vercel (rate limiter is per function instance today) |
 | Database connections | Pool is configured (`pool_size=10`); add PgBouncer when replicas multiply |
 | Slow or bursty AI calls | Background queue with per-user throttling and streamed replies |
 | Read-heavy dashboards | Read replica; cache the dashboard per user for a few seconds |

@@ -25,7 +25,10 @@ mentor, and understand credit readiness. English, Hindi, Kannada, Tamil, Telugu.
 ```
 backend/    FastAPI + SQLAlchemy + Alembic     (app/, alembic/, tests/)
 frontend/   React + TypeScript + Vite + Tailwind (src/, public/)
-docs/       ARCHITECTURE, DATABASE (ER diagram), API, SECURITY, DEVELOPMENT_ROADMAP
+docs/       ARCHITECTURE, DATABASE (ER diagram), API, SECURITY, DEPLOYMENT, DEVELOPMENT_ROADMAP
+api/index.py         Vercel entrypoint for the API
+vercel.json          Vercel build, function and routing configuration
+requirements.txt     Python packages for the Vercel function
 docker-compose.yml   PostgreSQL + API
 .env.example         every setting, explained
 ```
@@ -33,6 +36,13 @@ docker-compose.yml   PostgreSQL + API
 Start with [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): it explains how the
 frontend talks to the backend, the scoring formulas, and the decisions made where
 the original brief was ambiguous.
+
+## Deploy
+
+The repository is ready for Vercel: one project serves the React app and the API
+from the same domain, with PostgreSQL from Neon or Supabase. Follow
+[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). It takes about fifteen minutes, mostly
+creating the database and setting environment variables.
 
 ## Run it
 

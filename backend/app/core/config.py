@@ -1,7 +1,9 @@
 """Application settings, read once from environment variables (or backend/.env)."""
 
+import os
 from functools import lru_cache
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 SUPPORTED_LANGUAGES = ("en", "hi", "kn", "ta", "te")
@@ -33,6 +35,22 @@ class Settings(BaseSettings):
     demo_password: str = ""
 
     rate_limit_enabled: bool = True
+
+    @field_validator("database_url")
+    @classmethod
+    def use_psycopg_driver(cls, url: str) -> str:
+        """Hosted Postgres providers (Neon, Supabase, Vercel's Marketplace) hand out
+        URLs starting with postgres:// or postgresql://. SQLAlchemy needs to be told
+        to use the psycopg 3 driver we install, so rewrite the scheme once here."""
+        for prefix in ("postgres://", "postgresql://"):
+            if url.startswith(prefix):
+                return "postgresql+psycopg://" + url[len(prefix):]
+        return url
+
+    @property
+    def is_serverless(self) -> bool:
+        """True when running as a Vercel Function (Vercel sets VERCEL=1)."""
+        return os.environ.get("VERCEL") == "1"
 
     @property
     def is_production(self) -> bool:

@@ -1,0 +1,11 @@
+# Files Vercel should never upload (also applies to `vercel deploy` from a laptop).
+.env
+.env.*
+!.env.example
+.claude/
+**/node_modules/
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/*.db
+frontend/dist/

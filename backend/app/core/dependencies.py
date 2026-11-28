@@ -6,6 +6,7 @@ from fastapi import Depends, HTTPException, Request, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.client_ip import client_ip
 from app.core.config import DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES, get_settings
 from app.core.database import as_utc, get_db, utcnow
 from app.core.security import hash_session_token
@@ -20,7 +21,7 @@ def api_error(status_code: int, code: str, message: str) -> HTTPException:
 
 
 def get_client_ip(request: Request) -> str | None:
-    return request.client.host if request.client else None
+    return client_ip(request)
 
 
 def get_current_session(request: Request, db: Session = Depends(get_db)) -> UserSession:

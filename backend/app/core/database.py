@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 
 from sqlalchemy import DateTime, create_engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
+from sqlalchemy.pool import NullPool
 
 from app.core.config import get_settings
 
@@ -30,10 +31,25 @@ class TimestampMixin:
 
 
 def _make_engine():
-    url = get_settings().database_url
+    settings = get_settings()
+    url = settings.database_url
     if url.startswith("sqlite"):
+        if settings.is_serverless:
+            # Vercel's filesystem is temporary and read-only: a SQLite file would
+            # be lost between requests. Fail loudly with the fix in the message.
+            raise RuntimeError(
+                "DATABASE_URL is not set to a PostgreSQL database. On Vercel, add a "
+                "Postgres database (e.g. Neon) and set DATABASE_URL in the project's "
+                "environment variables. See docs/DEPLOYMENT.md."
+            )
         # FastAPI may use a session from a different thread than the one that made it.
         return create_engine(url, connect_args={"check_same_thread": False})
+    if settings.is_serverless:
+        # Many short-lived function instances each holding a pool would exhaust
+        # the database's connection limit. Open a connection per request instead
+        # and let the provider's pooled endpoint (Neon "-pooler" URL, Supabase
+        # pooler) do the pooling.
+        return create_engine(url, poolclass=NullPool)
     # pool_pre_ping drops dead connections instead of failing a request with them.
     return create_engine(url, pool_pre_ping=True, pool_size=10, max_overflow=20)
 
