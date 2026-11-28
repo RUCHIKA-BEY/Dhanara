@@ -1,0 +1,201 @@
+{
+  "bank_version": "v1",
+  "questions": [
+    {"key": "lit.budgeting.1", "dimension": "literacy", "topic": "budgeting", "difficulty": 1, "qtype": "single_choice",
+     "prompt": "What is a budget?",
+     "options": [
+       {"key": "a", "text": "A plan for how you will use your income", "correct": true},
+       {"key": "b", "text": "A type of bank loan"},
+       {"key": "c", "text": "A tax paid to the government"},
+       {"key": "d", "text": "A record of only your savings"}]},
+    {"key": "lit.budgeting.2", "dimension": "literacy", "topic": "budgeting", "difficulty": 2, "qtype": "multiple_choice",
+     "prompt": "Which of these are usually needs rather than wants? Choose all that apply.",
+     "options": [
+       {"key": "a", "text": "House rent", "correct": true},
+       {"key": "b", "text": "Groceries", "correct": true},
+       {"key": "c", "text": "A new phone when the old one works well"},
+       {"key": "d", "text": "Eating out at restaurants"}]},
+
+    {"key": "lit.savings.1", "dimension": "literacy", "topic": "savings", "difficulty": 1, "qtype": "single_choice",
+     "prompt": "Why is an emergency fund useful?",
+     "options": [
+       {"key": "a", "text": "To cover unexpected costs such as medical bills or loss of income", "correct": true},
+       {"key": "b", "text": "To buy gifts during festivals"},
+       {"key": "c", "text": "To earn the highest possible return"},
+       {"key": "d", "text": "To avoid paying taxes"}]},
+    {"key": "lit.savings.2", "dimension": "literacy", "topic": "savings", "difficulty": 2, "qtype": "single_choice",
+     "prompt": "Meena's monthly expenses are ₹15,000. A common guideline is to keep 3 to 6 months of expenses as an emergency fund. What is that range for her?",
+     "options": [
+       {"key": "a", "text": "₹15,000 to ₹30,000"},
+       {"key": "b", "text": "₹45,000 to ₹90,000", "correct": true},
+       {"key": "c", "text": "₹1,50,000 to ₹3,00,000"},
+       {"key": "d", "text": "₹5,000 to ₹10,000"}]},
+
+    {"key": "lit.banking.1", "dimension": "literacy", "topic": "banking", "difficulty": 1, "qtype": "single_choice",
+     "prompt": "What is a savings account mainly used for?",
+     "options": [
+       {"key": "a", "text": "Keeping money safe and earning some interest", "correct": true},
+       {"key": "b", "text": "Borrowing money from the bank"},
+       {"key": "c", "text": "Buying shares"},
+       {"key": "d", "text": "Paying insurance premiums only"}]},
+    {"key": "lit.banking.2", "dimension": "literacy", "topic": "banking", "difficulty": 2, "qtype": "single_choice",
+     "prompt": "Someone calls saying they are from your bank and asks for the OTP you just received. What should you do?",
+     "options": [
+       {"key": "a", "text": "Share it, because the bank needs to verify you"},
+       {"key": "b", "text": "Never share it; banks do not ask for OTPs", "correct": true},
+       {"key": "c", "text": "Share only the first three digits"},
+       {"key": "d", "text": "Ask them to call back later and then share it"}]},
+
+    {"key": "lit.interest.1", "dimension": "literacy", "topic": "interest", "difficulty": 1, "qtype": "single_choice",
+     "prompt": "You deposit ₹1,000 at 5% simple interest per year. How much interest do you earn in one year?",
+     "options": [
+       {"key": "a", "text": "₹5"},
+       {"key": "b", "text": "₹50", "correct": true},
+       {"key": "c", "text": "₹500"},
+       {"key": "d", "text": "₹1,050"}]},
+    {"key": "lit.interest.2", "dimension": "literacy", "topic": "interest", "difficulty": 2, "qtype": "single_choice",
+     "prompt": "What is compound interest?",
+     "options": [
+       {"key": "a", "text": "Interest earned only on the original amount"},
+       {"key": "b", "text": "Interest earned on the original amount and on interest already added", "correct": true},
+       {"key": "c", "text": "A fee charged for opening an account"},
+       {"key": "d", "text": "Interest that is paid only once, at the end"}]},
+
+    {"key": "lit.inflation.1", "dimension": "literacy", "topic": "inflation", "difficulty": 1, "qtype": "single_choice",
+     "prompt": "What does inflation mean?",
+     "options": [
+       {"key": "a", "text": "Prices of goods and services generally rise over time", "correct": true},
+       {"key": "b", "text": "Banks increase the interest they pay"},
+       {"key": "c", "text": "The government prints less money"},
+       {"key": "d", "text": "Salaries rise every year"}]},
+    {"key": "lit.inflation.2", "dimension": "literacy", "topic": "inflation", "difficulty": 2, "qtype": "single_choice",
+     "prompt": "Your savings earn 4% a year while prices rise 6% a year. After one year, what can your money buy?",
+     "options": [
+       {"key": "a", "text": "More than before"},
+       {"key": "b", "text": "Exactly the same as before"},
+       {"key": "c", "text": "Less than before", "correct": true},
+       {"key": "d", "text": "It cannot be known"}]},
+
+    {"key": "lit.credit.1", "dimension": "literacy", "topic": "credit", "difficulty": 1, "qtype": "single_choice",
+     "prompt": "What does a credit score mainly reflect?",
+     "options": [
+       {"key": "a", "text": "How much money you earn"},
+       {"key": "b", "text": "How reliably you have repaid borrowed money", "correct": true},
+       {"key": "c", "text": "How much you have saved"},
+       {"key": "d", "text": "Your level of education"}]},
+    {"key": "lit.credit.2", "dimension": "literacy", "topic": "credit", "difficulty": 2, "qtype": "single_choice",
+     "prompt": "Which habit is most likely to help someone build a good credit history?",
+     "options": [
+       {"key": "a", "text": "Paying EMIs and card bills on time", "correct": true},
+       {"key": "b", "text": "Applying for many loans at once"},
+       {"key": "c", "text": "Using the full credit card limit every month"},
+       {"key": "d", "text": "Never borrowing at all"}]},
+
+    {"key": "lit.loans.1", "dimension": "literacy", "topic": "loans", "difficulty": 1, "qtype": "single_choice",
+     "prompt": "What is an EMI?",
+     "options": [
+       {"key": "a", "text": "A fixed monthly payment made to repay a loan", "correct": true},
+       {"key": "b", "text": "A government savings scheme"},
+       {"key": "c", "text": "A type of insurance"},
+       {"key": "d", "text": "A fee for opening a bank account"}]},
+    {"key": "lit.loans.2", "dimension": "literacy", "topic": "loans", "difficulty": 2, "qtype": "single_choice",
+     "prompt": "Two loans have the same amount and interest rate. Loan A is repaid over 2 years and Loan B over 5 years. Which statement is true?",
+     "options": [
+       {"key": "a", "text": "Loan B has a lower EMI but costs more interest in total", "correct": true},
+       {"key": "b", "text": "Loan B has a lower EMI and costs less interest in total"},
+       {"key": "c", "text": "Both loans cost the same in total"},
+       {"key": "d", "text": "Loan A has the lower EMI"}]},
+
+    {"key": "lit.insurance.1", "dimension": "literacy", "topic": "insurance", "difficulty": 1, "qtype": "single_choice",
+     "prompt": "What is the main purpose of insurance?",
+     "options": [
+       {"key": "a", "text": "To protect against the financial impact of unexpected events", "correct": true},
+       {"key": "b", "text": "To double your money quickly"},
+       {"key": "c", "text": "To avoid paying taxes"},
+       {"key": "d", "text": "To get a loan easily"}]},
+    {"key": "lit.insurance.2", "dimension": "literacy", "topic": "insurance", "difficulty": 2, "qtype": "single_choice",
+     "prompt": "In an insurance policy, what is the premium?",
+     "options": [
+       {"key": "a", "text": "The amount the insurer pays when you make a claim"},
+       {"key": "b", "text": "The amount you pay regularly to keep the policy active", "correct": true},
+       {"key": "c", "text": "A bonus paid to you every year"},
+       {"key": "d", "text": "A penalty for paying late"}]},
+
+    {"key": "lit.investments.1", "dimension": "literacy", "topic": "investments", "difficulty": 1, "qtype": "single_choice",
+     "prompt": "In general, investments that offer the possibility of higher returns also carry:",
+     "options": [
+       {"key": "a", "text": "Lower risk"},
+       {"key": "b", "text": "Higher risk", "correct": true},
+       {"key": "c", "text": "No risk"},
+       {"key": "d", "text": "A government guarantee"}]},
+    {"key": "lit.investments.2", "dimension": "literacy", "topic": "investments", "difficulty": 2, "qtype": "single_choice",
+     "prompt": "What does diversification mean?",
+     "options": [
+       {"key": "a", "text": "Putting all your money in the single best option"},
+       {"key": "b", "text": "Spreading money across different kinds of investments to reduce risk", "correct": true},
+       {"key": "c", "text": "Withdrawing your money often"},
+       {"key": "d", "text": "Investing only in gold"}]},
+
+    {"key": "lit.planning.1", "dimension": "literacy", "topic": "planning", "difficulty": 1, "qtype": "single_choice",
+     "prompt": "Which of these is a clear financial goal?",
+     "options": [
+       {"key": "a", "text": "I want to be rich"},
+       {"key": "b", "text": "I will save ₹50,000 for school fees within 12 months", "correct": true},
+       {"key": "c", "text": "I should spend less"},
+       {"key": "d", "text": "I hope to have money someday"}]},
+    {"key": "lit.planning.2", "dimension": "literacy", "topic": "planning", "difficulty": 2, "qtype": "single_choice",
+     "prompt": "Why does it usually help to start saving for retirement early?",
+     "options": [
+       {"key": "a", "text": "The money has more time to grow through compounding", "correct": true},
+       {"key": "b", "text": "Early savings are never taxed"},
+       {"key": "c", "text": "Banks pay extra interest to young savers"},
+       {"key": "d", "text": "It does not help; starting later is better"}]},
+
+    {"key": "conf.manage", "dimension": "confidence", "topic": "managing_money", "difficulty": 1, "qtype": "likert",
+     "prompt": "I feel confident managing my day-to-day money.", "options": []},
+    {"key": "conf.decide", "dimension": "confidence", "topic": "decisions", "difficulty": 1, "qtype": "likert",
+     "prompt": "I can make important financial decisions on my own.", "options": []},
+    {"key": "conf.products", "dimension": "confidence", "topic": "products", "difficulty": 1, "qtype": "likert",
+     "prompt": "I understand the financial products I use, such as bank accounts, loans or insurance.", "options": []},
+    {"key": "conf.seek", "dimension": "confidence", "topic": "seeking_information", "difficulty": 1, "qtype": "likert",
+     "prompt": "I feel comfortable asking questions at a bank or looking for financial information.", "options": []},
+    {"key": "conf.plan", "dimension": "confidence", "topic": "independent_planning", "difficulty": 1, "qtype": "slider",
+     "prompt": "How confident are you about planning your own finances for the next five years?", "options": []},
+
+    {"key": "risk.uncertainty", "dimension": "risk", "topic": "uncertainty", "difficulty": 1, "qtype": "single_choice",
+     "prompt": "How do you feel when the outcome of a money decision is uncertain?",
+     "options": [
+       {"key": "a", "text": "Very uncomfortable; I avoid it", "score": 1},
+       {"key": "b", "text": "Somewhat uncomfortable", "score": 2},
+       {"key": "c", "text": "Okay, if I understand the risks", "score": 3},
+       {"key": "d", "text": "Comfortable; uncertainty is part of growth", "score": 4}]},
+    {"key": "risk.preference", "dimension": "risk", "topic": "preference", "difficulty": 1, "qtype": "single_choice",
+     "prompt": "If you had ₹10,000 to set aside for five years, which would you prefer?",
+     "options": [
+       {"key": "a", "text": "A small return that is guaranteed", "score": 1},
+       {"key": "b", "text": "Mostly safe, with a small part that can grow", "score": 2},
+       {"key": "c", "text": "An even mix of safe and growth options", "score": 3},
+       {"key": "d", "text": "Mostly growth options that can rise or fall a lot", "score": 4}]},
+    {"key": "risk.loss", "dimension": "risk", "topic": "loss_tolerance", "difficulty": 1, "qtype": "single_choice",
+     "prompt": "Imagine money you set aside fell in value by 20% in one year. What would you most likely do?",
+     "options": [
+       {"key": "a", "text": "Take all of it out immediately", "score": 1},
+       {"key": "b", "text": "Take some of it out", "score": 2},
+       {"key": "c", "text": "Wait and watch", "score": 3},
+       {"key": "d", "text": "See it as a chance to add more", "score": 4}]},
+    {"key": "risk.horizon", "dimension": "risk", "topic": "horizon", "difficulty": 1, "qtype": "single_choice",
+     "prompt": "How long could you leave money untouched so that it can grow?",
+     "options": [
+       {"key": "a", "text": "Less than 1 year", "score": 1},
+       {"key": "b", "text": "1 to 3 years", "score": 2},
+       {"key": "c", "text": "3 to 7 years", "score": 3},
+       {"key": "d", "text": "More than 7 years", "score": 4}]},
+    {"key": "risk.tradeoff", "dimension": "risk", "topic": "risk_return", "difficulty": 1, "qtype": "single_choice",
+     "prompt": "Which statement is closest to how you think?",
+     "options": [
+       {"key": "a", "text": "I prefer safety even if growth is low", "score": 1},
+       {"key": "b", "text": "I accept small ups and downs for slightly better growth", "score": 2},
+       {"key": "c", "text": "I accept noticeable ups and downs for better growth", "score": 3},
+       {"key": "d", "text": "I accept big ups and downs for the chance of high growth", "score": 4}]}
+  ]
+}

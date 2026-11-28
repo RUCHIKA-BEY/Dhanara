@@ -1,0 +1,56 @@
+/*
+ * Design tokens: the single source of truth for the visual language.
+ * Components use them as CSS variables (var(--color-primary)); tailwind.config.js
+ * reads the --color-* values from this file to generate matching utilities
+ * (bg-primary, text-primary, border-primary ...).
+ */
+:root {
+  /* Brand palette (exact values from the design brief) */
+  --color-primary: #0f5f5c; /* deep teal: navigation, headings, primary buttons */
+  --color-primary-dark: #073b39; /* midnight teal */
+  --color-primary-soft: #dcedeb; /* pale teal: selected states, soft fills */
+  --color-accent: #f26a4b; /* coral: only the most important actions */
+  --color-accent-soft: #ffe3db;
+  --color-gold: #f4b740; /* marigold: achievements, streaks */
+  --color-gold-soft: #fdf1d6;
+  --color-bg: #faf6f0; /* warm ivory page background */
+  --color-surface: #ffffff;
+  --color-text: #1b2431; /* ink navy: all primary text */
+  --color-text-muted: #5b6770; /* slate grey: helper text */
+  --color-success: #2e9e6b;
+  --color-success-soft: #dff3e9;
+  --color-warning: #e09b2d;
+  --color-warning-soft: #fcefd9;
+  --color-danger: #c6404f;
+  --color-danger-soft: #f9e1e4;
+  --color-info: #3b7ea1;
+  --color-info-soft: #e0edf4;
+  --color-border: #e5e0d8;
+
+  /* Text-safe darker shades: the brand success/warning colours are too light
+     for small text on white, so text uses these (all pass WCAG AA 4.5:1). */
+  --color-success-text: #1f6f4b;
+  --color-warning-text: #8a5a0b;
+  --color-danger-text: #a8303f;
+  --color-info-text: #2b5f7a;
+
+  /* Typography */
+  --font-display: "Fraunces", "Noto Serif", Georgia, serif;
+  --font-sans:
+    "Plus Jakarta Sans", "Noto Sans", "Nirmala UI", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-display: 2.25rem; /* 36px */
+  --text-h1: 1.875rem; /* 30px */
+  --text-h2: 1.5rem; /* 24px */
+  --text-h3: 1.1875rem; /* 19px */
+
+  /* Shape and depth: soft, restrained */
+  --radius-card: 1.25rem;
+  --radius-control: 0.875rem;
+  --shadow-card: 0 1px 2px rgb(27 36 49 / 0.04), 0 6px 20px rgb(27 36 49 / 0.05);
+  --shadow-raised: 0 10px 30px rgb(27 36 49 / 0.12);
+
+  /* Layout */
+  --spacing-sidebar: 16.5rem;
+  --spacing-touch: 2.75rem; /* 44px minimum touch target */
+}

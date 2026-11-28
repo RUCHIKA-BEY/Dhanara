@@ -1,0 +1,595 @@
+{
+  "brand": {
+    "name": "Dhanara",
+    "tagline": "Financial confidence, made simple.",
+    "subBrand": "Dhan Sakhi: financial intelligence for every woman"
+  },
+  "common": {
+    "required": "required",
+    "scoreOutOf": "{label}: {value} out of 100",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "close": "Close",
+    "dismiss": "Dismiss",
+    "continue": "Continue",
+    "copy": "Copy",
+    "copied": "Copied",
+    "select": "Select an option",
+    "date": "Date",
+    "topic": "Topic",
+    "status": "Status",
+    "next": "Next",
+    "save": "Save changes",
+    "cancel": "Cancel",
+    "offlineBanner": "You are offline. Pages you have open still work, but new information cannot load until you reconnect."
+  },
+  "a11y": {
+    "breadcrumb": "Breadcrumb",
+    "skipToContent": "Skip to main content"
+  },
+  "nav": {
+    "main": "Main navigation",
+    "dashboard": "Dashboard",
+    "dashboardShort": "Home",
+    "learning": "Learning",
+    "learningShort": "Learn",
+    "assessment": "Assessment",
+    "assessmentShort": "Assess",
+    "mentor": "AI mentor",
+    "mentorShort": "Mentor",
+    "insights": "Credit insights",
+    "insightsShort": "Insights",
+    "profile": "Profile and settings",
+    "logout": "Log out"
+  },
+  "topbar": {
+    "language": "Language",
+    "notifications": "Notifications",
+    "noNotifications": "Nothing new yet. Badges you earn will appear here.",
+    "badgeEarned": "Badge earned: {name}",
+    "profileMenu": "Account menu"
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "offlineTitle": "You are offline",
+    "generic": "Something went wrong. Please try again.",
+    "network_error": "We could not reach Dhanara. Check your internet connection and try again.",
+    "not_authenticated": "Please log in to continue.",
+    "invalid_credentials": "The Mobile ID or password is not correct.",
+    "rate_limited": "Too many attempts. Please wait a little and try again.",
+    "server_error": "Our server had a problem. Please try again in a moment.",
+    "validation_error": "Please check the highlighted fields.",
+    "invalid_recovery": "The Mobile ID or recovery code is not correct.",
+    "wrong_password": "Your current password is not correct.",
+    "csrf_failed": "Your session needs refreshing. Please reload the page and try again.",
+    "not_found": "We could not find that.",
+    "voice_unavailable": "Voice is not available right now.",
+    "voice_failed": "We could not process the audio. Please try again or type instead.",
+    "audio_too_large": "That recording is too long. Please try a shorter one.",
+    "try_again": "Please try again.",
+    "assessment_incomplete": "Please answer all the questions first.",
+    "copyFailed": "Could not copy. Please write it down instead."
+  },
+  "validation": {
+    "required": "This field is required.",
+    "invalid": "Please check this value.",
+    "passwordLength": "Use at least 8 characters.",
+    "passwordMix": "Include at least one letter and one number.",
+    "passwordMatch": "The two passwords do not match.",
+    "nameLength": "Enter a name with at least 2 characters.",
+    "consentRequired": "Please accept this to continue.",
+    "chooseOne": "Please choose an option.",
+    "positiveNumber": "Enter an amount greater than zero.",
+    "notNegative": "This cannot be less than zero.",
+    "server": {
+      "consent_required": "Please accept this to continue.",
+      "password_needs_letter_and_digit": "Include at least one letter and one number.",
+      "name_too_short": "Enter a name with at least 2 characters.",
+      "string_too_short": "This is too short.",
+      "string_too_long": "This is too long.",
+      "missing": "This field is required.",
+      "greater_than": "Enter an amount greater than zero.",
+      "greater_than_equal": "This cannot be less than zero.",
+      "less_than_equal": "This value is too large.",
+      "float_parsing": "Enter a number.",
+      "literal_error": "Please choose one of the options."
+    }
+  },
+  "language": {
+    "title": "Welcome to Dhanara",
+    "intro": "Dhanara helps you understand money, build confidence and plan your future, step by step and in your own language.",
+    "choose": "Choose your language"
+  },
+  "landing": {
+    "getStarted": "Get started",
+    "intro": "Dhanara first understands what you already know, then builds a learning path that fits you.",
+    "hero": {
+      "title": "Your financial journey. Your confidence. Your future.",
+      "subtitle": "Understand money, build confidence, and take control of your financial future, one decision at a time.",
+      "note": "Free to start. No email or OTP needed."
+    },
+    "preview": { "label": "How your journey works" },
+    "how": {
+      "title": "How Dhanara works",
+      "assess": { "title": "Assess", "text": "Answer a short set of questions about money knowledge, confidence and comfort with risk." },
+      "understand": { "title": "Understand", "text": "See your strengths and the areas to work on, explained in plain words." },
+      "learn": { "title": "Learn", "text": "Follow short lessons chosen for you, with examples from everyday life." },
+      "track": { "title": "Track progress", "text": "Watch your scores, streaks and badges grow as you keep learning." }
+    },
+    "features": {
+      "title": "Everything you need to grow",
+      "assessment": { "title": "Personal assessment", "text": "Questions adapt to your answers, and every score is explained." },
+      "learning": { "title": "Short, clear lessons", "text": "Savings, banking, loans, insurance, investing and staying safe online." },
+      "mentor": { "title": "AI mentor", "text": "Ask money questions any time and get simple, patient explanations." },
+      "insights": { "title": "Credit readiness insights", "text": "Learn what lenders look at and how prepared you are, for education only." },
+      "languages": { "title": "Your language", "text": "Use Dhanara in English, Hindi, Kannada, Tamil or Telugu." },
+      "privacy": { "title": "Private by design", "text": "No Aadhaar, no bank login. You choose what to share." }
+    },
+    "mentor": {
+      "title": "Meet Dhan Sakhi, your AI mentor",
+      "text": "A friendly guide who explains financial ideas, helps you understand your results and suggests what to learn next."
+    },
+    "languages": { "title": "Available in five languages" },
+    "stories": {
+      "title": "What learning can feel like",
+      "sampleLabel": "Sample stories for illustration",
+      "one": { "quote": "I finally understood what my loan really costs. Now I ask the bank better questions.", "by": "Sample learner, small business owner" },
+      "two": { "quote": "I started with ₹500 a month. Three months later I have my first emergency fund.", "by": "Sample learner, homemaker" }
+    },
+    "cta": {
+      "title": "Start with one small step today",
+      "text": "Create your account in a minute and take the assessment when you are ready."
+    },
+    "footer": {
+      "disclaimer": "Dhanara provides financial education. It does not provide personalised financial, investment, tax or legal advice, and it is not a lender or a credit bureau.",
+      "rights": "© Dhanara"
+    }
+  },
+  "auth": {
+    "mobileId": "Mobile ID",
+    "mobileIdHint": "The ID you received when you registered, for example DH12345678.",
+    "password": "Password",
+    "passwordHint": "At least 8 characters, with a letter and a number.",
+    "confirmPassword": "Confirm password",
+    "newPassword": "New password",
+    "displayName": "Your name",
+    "displayNameHint": "This is how Dhanara will greet you.",
+    "recoveryCode": "Recovery code",
+    "recoveryCodeHint": "The code shown when you registered, for example ABCD-EFGH-JKLM.",
+    "backToLogin": "Back to log in",
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Log in with your Mobile ID and password.",
+      "submit": "Log in",
+      "noAccount": "New to Dhanara?",
+      "forgot": "Forgot your password?"
+    },
+    "register": {
+      "title": "Create your account",
+      "subtitle": "It takes about a minute.",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?",
+      "noEmail": "We do not ask for your email or phone number. You will receive a Mobile ID to log in with."
+    },
+    "created": {
+      "title": "Your account is ready",
+      "subtitle": "Save these two details somewhere safe before you continue.",
+      "warning": "The recovery code is shown only once. It is the only way to reset your password if you forget it.",
+      "confirm": "I have saved my Mobile ID and recovery code."
+    },
+    "forgot": {
+      "title": "Forgot your password?",
+      "subtitle": "You can set a new one with your recovery code.",
+      "step1": "Find the recovery code you saved when you created your account.",
+      "step2": "Enter your Mobile ID, the recovery code and a new password.",
+      "step3": "You will get a new recovery code. Save it again.",
+      "haveCode": "I have my recovery code",
+      "noCode": "Without the recovery code we cannot confirm the account is yours, so the password cannot be reset. You can create a new account at any time."
+    },
+    "reset": {
+      "title": "Set a new password",
+      "subtitle": "Enter your Mobile ID and recovery code.",
+      "submit": "Reset password",
+      "doneTitle": "Password changed",
+      "doneSubtitle": "Your old recovery code no longer works. Save this new one, then log in."
+    }
+  },
+  "consent": {
+    "title": "Your consent",
+    "terms": "I agree to the terms of use.",
+    "privacy": "I agree to the privacy policy and to Dhanara storing my learning data.",
+    "communication": "Send me learning tips and reminders (optional).",
+    "types": {
+      "terms": "Terms of use",
+      "privacy": "Privacy policy",
+      "communication": "Tips and reminders"
+    }
+  },
+  "onboarding": {
+    "title": "Nice to meet you, {name}",
+    "subtitle": "A few questions help us choose the right lessons for you. Each one says why we ask.",
+    "consentGiven": "You accepted the terms and privacy policy when you registered. You can review them in your profile.",
+    "submit": "Save and go to my dashboard"
+  },
+  "profile": {
+    "title": "Profile and settings",
+    "subtitle": "Manage your preferences, security and privacy.",
+    "saved": "Your changes are saved.",
+    "about": "About you",
+    "languageHint": "Changes the whole app immediately.",
+    "tabs": {
+      "preferences": "Preferences",
+      "security": "Security",
+      "privacy": "Privacy",
+      "history": "History"
+    },
+    "fields": {
+      "preferred_language": { "label": "Preferred language", "why": "So that the app, lessons and mentor use the language you are most comfortable with." },
+      "age_bracket": { "label": "Age group", "why": "Financial goals change with life stage, so examples can match yours." },
+      "education_level": { "label": "Education", "why": "Helps us pitch explanations at the right level." },
+      "employment_category": { "label": "Work situation", "why": "So that examples reflect how your income arrives." },
+      "financial_experience": { "label": "Experience with money matters", "why": "Decides whether the assessment starts with easier or harder questions." },
+      "learning_preference": { "label": "How you like to learn", "why": "So that we can suggest the formats you enjoy." }
+    },
+    "options": {
+      "age_bracket": { "18_24": "18 to 24", "25_34": "25 to 34", "35_44": "35 to 44", "45_54": "45 to 54", "55_plus": "55 or older" },
+      "education_level": { "primary": "Primary school", "secondary": "Secondary school (up to class 10)", "higher_secondary": "Higher secondary (class 12)", "graduate": "Graduate", "postgraduate": "Postgraduate" },
+      "employment_category": { "homemaker": "Homemaker", "student": "Student", "salaried": "Salaried job", "self_employed": "Self-employed or business", "informal_work": "Daily wage or informal work", "not_working": "Not working at present" },
+      "financial_experience": { "new": "I am new to this", "some": "I manage some things myself", "experienced": "I am experienced" },
+      "learning_preference": { "reading": "Reading", "examples": "Real-life examples", "quizzes": "Quizzes", "conversation": "Asking questions" }
+    },
+    "notifications": {
+      "title": "Notifications",
+      "reminders": "Learning reminders",
+      "achievements": "Badges and milestones",
+      "note": "These control what appears in your notifications inside Dhanara."
+    },
+    "security": {
+      "changePassword": "Change password",
+      "current": "Current password",
+      "changed": "Password changed. Other devices have been signed out.",
+      "account": "Your account",
+      "memberSince": "Member since",
+      "sessionNote": "You stay signed in on this device for 7 days unless you log out."
+    },
+    "privacy": {
+      "consents": "Consent records",
+      "consentsHelp": "A record is added every time you give or withdraw consent.",
+      "version": "policy {version}",
+      "granted": "Given",
+      "withdrawn": "Not given",
+      "deleteTitle": "Delete my account",
+      "deleteText": "You can ask us to delete your account and all your data. You will be signed out immediately.",
+      "deleteButton": "Request deletion",
+      "deleteConfirmTitle": "Delete your account?",
+      "deleteConfirmText": "Your account will be closed now and your scores, progress and conversations will be removed. This cannot be undone.",
+      "deletionRequested": "Your deletion request has been received. You have been signed out."
+    },
+    "history": {
+      "learning": "Learning history",
+      "quiz": "Quiz: {percent}%"
+    }
+  },
+  "dashboard": {
+    "welcome": "Hello, {name}",
+    "subtitle": "Here is where you stand and what to do next.",
+    "noAssessment": {
+      "title": "Start with your assessment",
+      "text": "It takes about 10 minutes and shows what you already know, how confident you feel and where to begin. There are no wrong answers to feel bad about."
+    },
+    "improveLiteracy": "Browse lessons",
+    "buildConfidence": "Practise with planning lessons",
+    "learnRisk": "Learn about risk and return",
+    "quickActions": "Quick actions",
+    "learningProgress": "Learning progress",
+    "streak": "Current streak",
+    "streakDays": "{count} days",
+    "points": "Points",
+    "recommended": "Recommended for you",
+    "allDone": { "title": "You have finished your recommendations", "text": "Wonderful work. Explore the library for more." },
+    "recentActivity": "Recent activity",
+    "noActivity": { "title": "No activity yet", "text": "Your lessons, quizzes and assessments will appear here." },
+    "charts": {
+      "history": "Your scores over time",
+      "topics": "Strengths by topic",
+      "signal": "Topic signal",
+      "learning": "Lessons by category",
+      "oneAttempt": "Take the assessment again later to see how your scores change.",
+      "signalHelp": "Based on one question per topic: 100 means a harder question answered correctly, 0 means an easier question missed."
+    }
+  },
+  "scores": {
+    "literacy": "Financial literacy",
+    "confidence": "Financial confidence",
+    "risk": "Risk appetite",
+    "disclaimer": "These are educational insights from your answers. They are not financial advice, a credit score or a guarantee of any loan.",
+    "literacyHelp": "What you know about money topics, from the knowledge questions.",
+    "confidenceHelp": "How sure you feel about handling money. Feeling and knowing are measured separately.",
+    "riskHelp": "A preference, not a recommendation. It is never used alone to suggest a product.",
+    "literacyMeaning": {
+      "low": "You are at the beginning, which is a fine place to start. The fundamentals lessons will build a strong base.",
+      "mid": "You know many basics. A few focused lessons will fill the remaining gaps.",
+      "high": "You have a strong grasp of the main ideas. Planning lessons will help you put them to use."
+    },
+    "confidenceMeaning": {
+      "low": "You feel unsure about money decisions at present. Confidence grows with small, practised steps.",
+      "mid": "You feel fairly comfortable. Practice with real planning will strengthen this further.",
+      "high": "You feel sure of yourself. Keep checking that confidence against what you learn."
+    }
+  },
+  "risk": {
+    "cautious": { "title": "Cautious", "text": "You prefer safety and steady outcomes over the chance of higher growth." },
+    "balanced": { "title": "Balanced", "text": "You accept some ups and downs in exchange for better growth." },
+    "growth_seeking": { "title": "Growth-seeking", "text": "You are comfortable with larger ups and downs for the chance of higher growth." }
+  },
+  "profiles": {
+    "capable_but_cautious": { "title": "Capable but cautious", "text": "You know more than you give yourself credit for. Practice with real plans will help your confidence catch up with your knowledge." },
+    "confident_explorer": { "title": "Confident explorer", "text": "You feel ready to take decisions, which is a strength. Building the fundamentals will make sure that confidence rests on solid ground." },
+    "foundation_builder": { "title": "Foundation builder", "text": "You are starting your journey. Short lessons on the basics will quickly give you firm footing." },
+    "confident_planner": { "title": "Confident planner", "text": "You combine good knowledge with confidence. You are ready for longer-term planning topics." },
+    "steady_learner": { "title": "Steady learner", "text": "You have a good base in several areas. Focused lessons on a few topics will round it out." }
+  },
+  "insightCodes": {
+    "confidence_gap": "Your knowledge is stronger than your confidence. Practising with real examples will help you trust what you know.",
+    "overconfidence_gap": "Your confidence is ahead of your knowledge at present. Learning the basics first will protect you from costly mistakes.",
+    "build_foundation": "Starting with money fundamentals will make every other topic easier.",
+    "strong_foundation": "You have a strong foundation in core money topics.",
+    "risk_awareness": "You are comfortable with risk, but investment knowledge needs strengthening first. Learn how risk works before taking it.",
+    "keep_momentum": "You are making steady progress. Keep learning a little at a time."
+  },
+  "reasons": {
+    "build_foundation": "Recommended to build your foundation",
+    "build_confidence": "Recommended to build your confidence",
+    "risk_awareness": "Recommended to understand risk before investing",
+    "topic_gap": "Recommended from your assessment answers",
+    "stay_safe": "Recommended to keep your money safe",
+    "next_step": "A good next step"
+  },
+  "topics": {
+    "budgeting": "Budgeting",
+    "savings": "Savings",
+    "banking": "Banking",
+    "interest": "Interest",
+    "inflation": "Inflation",
+    "credit": "Credit",
+    "loans": "Loans",
+    "insurance": "Insurance",
+    "investments": "Investments",
+    "planning": "Planning"
+  },
+  "categories": {
+    "money_fundamentals": "Money fundamentals",
+    "saving_budgeting": "Saving and budgeting",
+    "banking": "Banking",
+    "investments": "Investments",
+    "credit_loans": "Credit and loans",
+    "insurance": "Insurance",
+    "financial_planning": "Financial planning",
+    "digital_safety": "Digital safety"
+  },
+  "activity": {
+    "lesson_completed": "Completed the lesson “{name}”",
+    "quiz_taken": "Took the quiz for “{name}”",
+    "assessment_completed": "Completed an assessment",
+    "achievement_earned": "Earned the badge “{name}”"
+  },
+  "achievements": {
+    "title": "Badges",
+    "earned": "Earned",
+    "locked": "Not yet earned",
+    "first_assessment": { "title": "First look", "text": "Complete your first assessment." },
+    "first_lesson": { "title": "First step", "text": "Complete your first lesson." },
+    "five_lessons": { "title": "Building a habit", "text": "Complete five lessons." },
+    "module_complete": { "title": "Module complete", "text": "Finish every lesson in a module." },
+    "quiz_ace": { "title": "Quiz ace", "text": "Get every answer right in a quiz." },
+    "streak_3": { "title": "Three-day streak", "text": "Learn three days in a row." },
+    "streak_7": { "title": "Seven-day streak", "text": "Learn seven days in a row." }
+  },
+  "assessment": {
+    "start": "Start assessment",
+    "resume": "Continue assessment",
+    "inProgress": "In progress",
+    "calculating": "Preparing your results…",
+    "progress": "Question {current} of {total}",
+    "progressLabel": "Assessment progress",
+    "finish": "Finish and see results",
+    "reviewAllowed": "You can go back and review earlier answers.",
+    "noReview": "Answers are saved as you go and cannot be changed, because later questions depend on them.",
+    "chooseOne": "Choose one answer.",
+    "chooseMany": "Choose every answer that applies.",
+    "likertHelp": "Choose how much you agree.",
+    "sliderValue": "{value} out of 100",
+    "sliderMin": "Not at all confident",
+    "sliderMax": "Completely confident",
+    "dimensions": {
+      "literacy": "Knowledge",
+      "confidence": "Confidence",
+      "risk": "Comfort with risk"
+    },
+    "intro": {
+      "title": "Financial assessment",
+      "subtitle": "A short set of questions to understand where you are today.",
+      "purpose": { "title": "Why take it", "text": "It measures what you know, how confident you feel and how you feel about risk, so that your learning path fits you." },
+      "duration": { "title": "About 10 minutes", "text": "20 questions. Your answers are saved as you go, so you can stop and continue later." },
+      "privacy": { "title": "Private to you", "text": "Only you can see your answers and results." },
+      "educational": { "title": "For learning only", "text": "There is no pass or fail. Questions get easier or harder based on your answers." }
+    },
+    "history": {
+      "title": "Assessment history",
+      "empty": "No assessments yet",
+      "emptyText": "Your past results will be listed here.",
+      "view": "View results",
+      "inProgress": "In progress"
+    }
+  },
+  "results": {
+    "title": "Your results",
+    "subtitle": "What your answers tell us, and what to learn next.",
+    "yourProfile": "Your learning profile",
+    "strengths": "Strengths",
+    "noStrengths": "Your strengths will show here as you learn. Everyone starts somewhere.",
+    "gaps": "Areas to improve",
+    "noGaps": "No clear gaps in this attempt. Well done.",
+    "insights": "What this means",
+    "recommended": "Recommended learning modules"
+  },
+  "learning": {
+    "title": "Learning",
+    "subtitle": "Short lessons you can finish in a few minutes.",
+    "completed": "Completed",
+    "remaining": "Remaining",
+    "continue": "Continue learning",
+    "browse": "Browse all modules",
+    "filter": "Filter by category",
+    "allCategories": "All",
+    "lessons": "Lessons",
+    "startModule": "Start module",
+    "lessonsDone": "{done} of {total} lessons completed",
+    "minutes": "{count} min",
+    "moduleProgress": "Progress in {title}",
+    "bestQuiz": "Best quiz: {percent}%",
+    "suggestedFirst": "Suggested first: {title}",
+    "prerequisiteMet": "You have completed the suggested module: {title}",
+    "levels": { "beginner": "Beginner", "intermediate": "Intermediate" },
+    "empty": { "title": "No modules here yet", "text": "Try another category." },
+    "notTranslated": "This lesson is not yet available in your language, so it is shown in English.",
+    "example": "Example",
+    "takeaways": "Key takeaways",
+    "markComplete": "Mark lesson as complete",
+    "lessonComplete": "Lesson completed",
+    "lessonSaved": "Lesson completed. Well done.",
+    "moduleFinished": "You have finished this module. Wonderful work.",
+    "nextLesson": "Next lesson",
+    "backToModule": "Back to module"
+  },
+  "quiz": {
+    "title": "Quick quiz",
+    "subtitle": "Check your understanding. You can try as many times as you like.",
+    "submit": "Check my answers",
+    "correct": "Correct.",
+    "notQuite": "Not quite.",
+    "correctAnswer": "The answer is: {answer}.",
+    "score": "You got {correct} of {total}.",
+    "praise": "Excellent.",
+    "encourage": "Every attempt helps you learn.",
+    "tryAgain": "Try again"
+  },
+  "mentor": {
+    "ask": "Ask mentor",
+    "title": "AI mentor",
+    "subtitle": "Ask Dhan Sakhi anything about money, in your own words.",
+    "name": "Dhan Sakhi",
+    "you": "You",
+    "disclaimer": "Dhanara provides educational guidance, not personalized financial, investment, tax, or legal advice.",
+    "demoBadge": "Demo mode",
+    "liveBadge": "AI mentor active",
+    "demoNotice": "The AI service is not connected, so answers come from a small set of prepared explanations.",
+    "newChat": "New conversation",
+    "history": "Earlier conversations",
+    "conversation": "Conversation",
+    "listen": "Listen",
+    "thinking": "Dhan Sakhi is writing…",
+    "notSent": "Not sent: “{text}”",
+    "inputLabel": "Your message",
+    "placeholder": "Type your question…",
+    "transcribing": "Converting speech to text…",
+    "send": "Send message",
+    "startRecording": "Start voice input",
+    "stopRecording": "Stop recording",
+    "micDenied": "We could not use the microphone. Please allow access or type your question.",
+    "voiceUnavailable": "Voice input is not available right now. You can type your question.",
+    "empty": {
+      "title": "What would you like to understand?",
+      "text": "Choose a question to begin, or type your own."
+    },
+    "suggestions": {
+      "budget": "How do I start a budget?",
+      "emergency": "How much emergency savings do I need?",
+      "interest": "What is compound interest?",
+      "credit": "What is a credit score?",
+      "fraud": "How do I stay safe from fraud calls?"
+    }
+  },
+  "insights": {
+    "view": "View insights",
+    "title": "Credit and loan insights",
+    "subtitle": "Understand what lenders look at and how prepared you are.",
+    "disclaimer": "This is an educational estimate, not a credit score, lender decision, or loan approval.",
+    "tabs": { "estimate": "Readiness estimate", "learn": "Understand credit" },
+    "profile": {
+      "title": "Your financial profile",
+      "fullResults": "See full results",
+      "empty": "Take the assessment to see your profile here."
+    },
+    "form": {
+      "title": "Check your readiness",
+      "privacy": "Sharing these details is your choice. They are used once to prepare the estimate and are not saved.",
+      "submit": "Show my estimate",
+      "monthly_income": { "label": "Monthly income (₹)", "hint": "All regular income in a typical month." },
+      "monthly_debt_payments": { "label": "Monthly loan repayments (₹)", "hint": "All EMIs and card payments. Enter 0 if none." },
+      "monthly_savings": { "label": "Monthly savings (₹)", "hint": "What you usually manage to put aside." },
+      "emergency_fund_months": { "label": "Emergency fund (months)", "hint": "How many months of expenses your savings could cover." },
+      "has_bank_account": { "label": "Do you have a bank account in your own name?" },
+      "credit_history": { "label": "Your borrowing history" },
+      "repayment_record": { "label": "Your repayment record" },
+      "income_stability": { "label": "Your income" },
+      "options": {
+        "has_bank_account": { "yes": "Yes", "no": "No" },
+        "credit_history": { "none": "I have never borrowed", "limited": "One or two small loans or a card", "established": "Several years of loans or cards" },
+        "repayment_record": { "on_time": "Always on time", "sometimes_late": "Sometimes late", "not_applicable": "I have nothing to repay" },
+        "income_stability": { "stable": "About the same every month", "variable": "Changes from month to month" }
+      }
+    },
+    "result": {
+      "label": "Indicative readiness (educational)",
+      "dti": "Your loan repayments use about {percent}% of your income.",
+      "factors": "What affects your readiness",
+      "nextSteps": "Lessons that can help",
+      "emptyTitle": "Your estimate will appear here",
+      "emptyText": "Fill in the form to see which factors are strong and which need attention.",
+      "bands": {
+        "building": { "title": "Building your base", "text": "Several basics need attention first. That is normal, and each one can be improved step by step." },
+        "developing": { "title": "Developing well", "text": "Some factors are in good shape and a few need work before borrowing would be comfortable." },
+        "well_prepared": { "title": "Well prepared", "text": "Most of the factors that matter are in good shape. A lender will still make its own checks." }
+      }
+    },
+    "status": {
+      "strong": "Strong",
+      "fair": "Fair",
+      "needs_attention": "Needs attention"
+    },
+    "factors": {
+      "debt_to_income": { "title": "Repayments compared with income", "text": "Lenders usually prefer total repayments to stay well under about 40% of income." },
+      "savings_habit": { "title": "Savings habit", "text": "Regular saving shows there is room in your budget for a new repayment." },
+      "emergency_fund": { "title": "Emergency fund", "text": "A cushion of a few months keeps a surprise expense from causing a missed EMI." },
+      "credit_history": { "title": "Credit history", "text": "A longer record gives lenders more to judge. No history is not bad history; it is simply unknown." },
+      "repayment_record": { "title": "Repayment record", "text": "Paying on time, every time, is the single most important habit." },
+      "income_stability": { "title": "Income stability", "text": "Steady income makes fixed monthly repayments easier to manage." },
+      "bank_account": { "title": "Own bank account", "text": "An account in your own name creates a financial record that is yours." }
+    },
+    "concepts": {
+      "title": "Ideas to know",
+      "creditworthiness": { "title": "What creditworthiness means", "text": "It is a lender's view of how likely you are to repay on time. It depends on your past repayments, your income, your existing loans and how stable your situation is." },
+      "history": { "title": "Credit history and credit score", "text": "Lenders report your repayments to credit bureaus. A credit score summarises that record. Dhanara cannot see it; you can ask a credit bureau for your own report." },
+      "eligibility": { "title": "How loan eligibility works", "text": "Each lender has its own rules about income, existing loans, documents and the purpose of the loan. Only the lender can decide." },
+      "dti": { "title": "Debt-to-income", "text": "Add up your monthly repayments and divide by your monthly income. A lower share leaves you room for emergencies." },
+      "responsible": { "title": "Borrowing responsibly", "text": "Borrow for a clear purpose, compare the total cost and not only the EMI, use regulated lenders and read the terms before signing." }
+    },
+    "checklist": {
+      "title": "Readiness checklist",
+      "subtitle": "Good habits before you apply for any loan.",
+      "account": "I have a bank account in my own name.",
+      "budget": "I know my monthly income and expenses.",
+      "emergency": "I have some savings for emergencies.",
+      "repay": "My existing repayments are paid on time.",
+      "compare": "I compare the total cost of loans, not only the EMI.",
+      "read": "I read the terms and ask questions before I sign.",
+      "learnMore": "Learn about credit and loans"
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for does not exist or has moved.",
+    "home": "Go to home"
+  }
+}

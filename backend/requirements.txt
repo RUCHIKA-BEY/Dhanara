@@ -1,0 +1,22 @@
+# Web framework
+fastapi>=0.115
+uvicorn>=0.32
+python-multipart>=0.0.12
+
+# Data layer
+sqlalchemy>=2.0.44
+alembic>=1.14
+psycopg[binary]>=3.2.10
+
+# Settings and validation
+pydantic>=2.12
+pydantic-settings>=2.6
+
+# Security
+argon2-cffi>=23.1
+
+# Outbound HTTP (Gemini, Sarvam) and the test client
+httpx>=0.27
+
+# Tests
+pytest>=8.3

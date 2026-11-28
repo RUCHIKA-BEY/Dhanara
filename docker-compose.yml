@@ -1,0 +1,46 @@
+# Local development stack: PostgreSQL + the API.
+# The frontend runs with `npm run dev` (fast hot reload) and proxies /api to :8000.
+#
+#   docker compose up -d db          # database only (run the API yourself)
+#   docker compose up -d --build     # database + API
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: dhanara
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dhanara_local_only}
+      POSTGRES_DB: dhanara
+    ports:
+      - "5432:5432"
+    volumes:
+      - dhanara_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dhanara -d dhanara"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: development
+      DATABASE_URL: postgresql+psycopg://dhanara:${POSTGRES_PASSWORD:-dhanara_local_only}@db:5432/dhanara
+      CORS_ORIGINS: http://localhost:5173
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+    ports:
+      - "8000:8000"
+    # Apply migrations and load content before starting the server.
+    command: >
+      sh -c "alembic upgrade head &&
+             python -m app.seed.run &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+volumes:
+  dhanara_pgdata:

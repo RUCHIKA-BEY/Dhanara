@@ -1,0 +1,378 @@
+[
+  {
+    "slug": "money-fundamentals", "category": "money_fundamentals", "level": "beginner", "prerequisite_slug": null,
+    "title": "Money fundamentals",
+    "summary": "How income, expenses, interest and rising prices shape everyday money decisions.",
+    "lessons": [
+      {
+        "slug": "income-and-expenses", "title": "Income, expenses and what is left", "minutes": 5,
+        "content": {
+          "intro": "Every money decision starts with two numbers: what comes in and what goes out. Knowing both gives you control.",
+          "sections": [
+            {"heading": "Money in, money out", "body": "Income is all the money you receive: salary, earnings from a small business, money from family, or interest. Expenses are everything you spend. The difference between them is your surplus (if positive) or shortfall (if negative)."},
+            {"heading": "Fixed and flexible expenses", "body": "Fixed expenses such as rent, school fees and loan EMIs are about the same every month. Flexible expenses such as food, travel and shopping change. When money is tight, flexible expenses are the first place to look."}
+          ],
+          "example": "Lakshmi earns ₹18,000 a month. Rent, fees and bills take ₹11,000 and daily spending takes ₹5,000. Her surplus is ₹2,000, which she can save or use to repay debt faster.",
+          "takeaways": ["Income minus expenses is your surplus or shortfall.", "Fixed expenses are hard to change quickly; flexible ones are easier.", "You cannot plan what you have not written down."]
+        },
+        "quiz": [
+          {"key": "q1", "prompt": "Asha earns ₹20,000 and spends ₹17,500 in a month. What is her surplus?",
+           "options": [{"key": "a", "text": "₹2,500", "correct": true}, {"key": "b", "text": "₹17,500"}, {"key": "c", "text": "₹37,500"}],
+           "explanation": "Surplus is income minus expenses: ₹20,000 − ₹17,500 = ₹2,500."},
+          {"key": "q2", "prompt": "Which of these is usually a fixed expense?",
+           "options": [{"key": "a", "text": "Eating out"}, {"key": "b", "text": "House rent", "correct": true}, {"key": "c", "text": "Festival shopping"}],
+           "explanation": "Rent is the same amount each month, so it is a fixed expense."}
+        ]
+      },
+      {
+        "slug": "interest-and-inflation", "title": "Interest and inflation", "minutes": 6,
+        "content": {
+          "intro": "Interest makes money grow. Inflation makes money buy less. Understanding both explains why simply keeping cash at home slowly loses value.",
+          "sections": [
+            {"heading": "Simple and compound interest", "body": "Simple interest is paid only on the amount you first put in. Compound interest is paid on that amount and on the interest already earned, so growth speeds up over time. The longer money stays invested, the more compounding helps."},
+            {"heading": "What inflation does", "body": "Inflation is the general rise in prices. If prices rise faster than your savings grow, your money buys less each year even though the number in your account is bigger."}
+          ],
+          "example": "₹10,000 at 6% compound interest becomes about ₹10,600 after one year and about ₹11,236 after two, because the second year's interest is earned on ₹10,600, not ₹10,000.",
+          "takeaways": ["Compound interest earns interest on interest.", "Time is the biggest helper of compounding.", "Compare your savings rate with inflation to see real growth."]
+        },
+        "quiz": [
+          {"key": "q1", "prompt": "What makes compound interest different from simple interest?",
+           "options": [{"key": "a", "text": "It is earned on earlier interest too", "correct": true}, {"key": "b", "text": "It is always lower"}, {"key": "c", "text": "It is paid only once"}],
+           "explanation": "Compound interest is calculated on the original amount plus interest already added."},
+          {"key": "q2", "prompt": "If prices rise 6% and your savings grow 4%, your buying power:",
+           "options": [{"key": "a", "text": "Goes up"}, {"key": "b", "text": "Goes down", "correct": true}, {"key": "c", "text": "Stays the same"}],
+           "explanation": "Prices grew faster than your money, so it buys less than before."}
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "saving-budgeting", "category": "saving_budgeting", "level": "beginner", "prerequisite_slug": null,
+    "title": "Saving and budgeting",
+    "summary": "Build a simple budget, start an emergency fund and make saving a habit.",
+    "lessons": [
+      {
+        "slug": "your-first-budget", "title": "Your first budget", "minutes": 6,
+        "content": {
+          "intro": "A budget is not a restriction. It is a plan that tells your money where to go, instead of wondering where it went.",
+          "sections": [
+            {"heading": "Needs, wants and savings", "body": "Sort spending into needs (rent, food, medicine, school fees), wants (eating out, new clothes, entertainment) and savings. A widely used starting point is about half for needs, a third for wants and a fifth for savings. Adjust it to your own situation."},
+            {"heading": "Pay yourself first", "body": "Move your savings amount aside as soon as income arrives, not at the end of the month. What is left is what you can spend. Even ₹200 a month builds the habit."}
+          ],
+          "example": "Farida earns ₹15,000. She sets aside ₹1,500 on the first day of the month, keeps ₹9,000 for needs and gives herself ₹4,500 for everything else.",
+          "takeaways": ["A budget is a plan, not a punishment.", "Save first, then spend what remains.", "Review your budget every month; it will change as life changes."]
+        },
+        "quiz": [
+          {"key": "q1", "prompt": "What does \"pay yourself first\" mean?",
+           "options": [{"key": "a", "text": "Save as soon as income arrives", "correct": true}, {"key": "b", "text": "Buy what you want first"}, {"key": "c", "text": "Pay all bills at month end"}],
+           "explanation": "Setting savings aside first makes sure it happens before spending uses the money."},
+          {"key": "q2", "prompt": "Which is a want rather than a need?",
+           "options": [{"key": "a", "text": "Medicine"}, {"key": "b", "text": "Groceries"}, {"key": "c", "text": "A second streaming subscription", "correct": true}],
+           "explanation": "Entertainment is pleasant but not essential, so it is a want."}
+        ]
+      },
+      {
+        "slug": "emergency-fund", "title": "Building an emergency fund", "minutes": 5,
+        "content": {
+          "intro": "An emergency fund is money kept aside only for the unexpected. It keeps a bad month from becoming a debt.",
+          "sections": [
+            {"heading": "How much is enough", "body": "A common guideline is three to six months of essential expenses. That can feel far away, so start with a smaller first target, such as one month, and build from there."},
+            {"heading": "Where to keep it", "body": "Emergency money should be safe and quick to reach, such as a savings account kept separate from daily spending. It is not money for chasing high returns."}
+          ],
+          "example": "Sunita's essential expenses are ₹12,000 a month. Her first target is ₹12,000; her full target is ₹36,000 to ₹72,000. Saving ₹1,000 a month reaches the first target in a year.",
+          "takeaways": ["Aim for three to six months of essential expenses over time.", "Keep it safe and easy to withdraw.", "Use it only for real emergencies, then refill it."]
+        },
+        "quiz": [
+          {"key": "q1", "prompt": "Which is the best place for an emergency fund?",
+           "options": [{"key": "a", "text": "A separate savings account", "correct": true}, {"key": "b", "text": "Shares that may fall in value"}, {"key": "c", "text": "Lent to a friend"}],
+           "explanation": "Emergency money must be safe and available immediately."},
+          {"key": "q2", "prompt": "Essential expenses are ₹10,000 a month. What is a three-month emergency fund?",
+           "options": [{"key": "a", "text": "₹10,000"}, {"key": "b", "text": "₹30,000", "correct": true}, {"key": "c", "text": "₹3,000"}],
+           "explanation": "Three months × ₹10,000 = ₹30,000."}
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "banking", "category": "banking", "level": "beginner", "prerequisite_slug": null,
+    "title": "Banking basics",
+    "summary": "Accounts, deposits and digital payments explained in plain language.",
+    "lessons": [
+      {
+        "slug": "accounts-and-deposits", "title": "Accounts and deposits", "minutes": 6,
+        "content": {
+          "intro": "A bank account in your own name is the foundation of financial independence. It keeps money safe and creates a record that is yours.",
+          "sections": [
+            {"heading": "Savings accounts", "body": "A savings account holds your money, pays a small amount of interest and lets you deposit or withdraw at any time. Basic savings accounts with no minimum balance are available for people who are starting out."},
+            {"heading": "Fixed and recurring deposits", "body": "In a fixed deposit you lock in a lump sum for a chosen period at a set interest rate. In a recurring deposit you add a fixed amount every month. Both usually pay more than a savings account, in exchange for leaving the money untouched."}
+          ],
+          "example": "Rekha keeps daily money in her savings account and puts ₹500 a month into a recurring deposit for her daughter's college admission in two years.",
+          "takeaways": ["An account in your own name gives you control and a record.", "Savings accounts are for access; deposits are for growth over a set time.", "Always ask about charges, minimum balance and the interest rate before opening an account."]
+        },
+        "quiz": [
+          {"key": "q1", "prompt": "What is a recurring deposit?",
+           "options": [{"key": "a", "text": "Adding a fixed amount every month for a set period", "correct": true}, {"key": "b", "text": "A loan repaid monthly"}, {"key": "c", "text": "An account with no interest"}],
+           "explanation": "A recurring deposit grows through regular monthly contributions."},
+          {"key": "q2", "prompt": "What should you check before opening an account?",
+           "options": [{"key": "a", "text": "The colour of the passbook"}, {"key": "b", "text": "Charges, minimum balance and interest rate", "correct": true}, {"key": "c", "text": "How many branches the bank has abroad"}],
+           "explanation": "These three decide what the account costs you and what it earns."}
+        ]
+      },
+      {
+        "slug": "digital-payments", "title": "Using digital payments", "minutes": 5,
+        "content": {
+          "intro": "UPI, cards and net banking make payments quick. A few simple habits keep them safe.",
+          "sections": [
+            {"heading": "How UPI works", "body": "UPI moves money directly between bank accounts using a phone. You approve each payment with a UPI PIN that only you know. You enter the PIN only to send money or check your balance."},
+            {"heading": "Receiving money", "body": "You never need to enter a PIN, scan a code or share an OTP to receive money. A request that asks you to do so is an attempt to take money from you."}
+          ],
+          "example": "A buyer tells Kavita he will pay for her tailoring by sending a QR code for her to scan and 'accept'. Scanning and entering her PIN would send money out of her account, so she refuses and shares her own UPI ID instead.",
+          "takeaways": ["Your UPI PIN is for sending money, never for receiving it.", "Check the name shown before you confirm a payment.", "Keep transaction alerts switched on."]
+        },
+        "quiz": [
+          {"key": "q1", "prompt": "When do you need to enter your UPI PIN?",
+           "options": [{"key": "a", "text": "To receive money"}, {"key": "b", "text": "To send money", "correct": true}, {"key": "c", "text": "To read an SMS"}],
+           "explanation": "The PIN authorises money leaving your account."},
+          {"key": "q2", "prompt": "Someone asks you to scan a QR code to receive a refund. What is this?",
+           "options": [{"key": "a", "text": "A normal refund process"}, {"key": "b", "text": "Very likely a fraud attempt", "correct": true}, {"key": "c", "text": "A bank requirement"}],
+           "explanation": "Receiving money never needs you to scan a code or enter a PIN."}
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "investments", "category": "investments", "level": "intermediate", "prerequisite_slug": "money-fundamentals",
+    "title": "Understanding investments",
+    "summary": "Risk, return and diversification, so you can ask the right questions before investing.",
+    "lessons": [
+      {
+        "slug": "risk-and-return", "title": "Risk and return", "minutes": 6,
+        "content": {
+          "intro": "Investing means putting money to work so it can grow. Growth is possible because you accept some uncertainty.",
+          "sections": [
+            {"heading": "The trade-off", "body": "Options that are very safe usually grow slowly. Options that can grow faster can also fall in value. Anyone who promises high returns with no risk is describing something that does not exist."},
+            {"heading": "Time changes risk", "body": "Money you need within a year should stay somewhere stable. Money you will not need for many years has time to recover from ups and downs, so it can take more risk."}
+          ],
+          "example": "Deepa needs ₹40,000 for fees in eight months, so she keeps it in a deposit. Money for her retirement, twenty years away, is a different decision with a different level of risk.",
+          "takeaways": ["Higher possible return comes with higher risk.", "\"Guaranteed high returns\" is a warning sign.", "Match the investment to when you will need the money."]
+        },
+        "quiz": [
+          {"key": "q1", "prompt": "An offer promises to double your money in six months with no risk. What should you think?",
+           "options": [{"key": "a", "text": "It is a great opportunity"}, {"key": "b", "text": "It is a warning sign of a scam", "correct": true}, {"key": "c", "text": "It is normal for deposits"}],
+           "explanation": "High return with no risk does not exist in genuine investments."},
+          {"key": "q2", "prompt": "Money needed in a few months is best kept:",
+           "options": [{"key": "a", "text": "Somewhere stable and easy to reach", "correct": true}, {"key": "b", "text": "In the riskiest option"}, {"key": "c", "text": "Locked away for ten years"}],
+           "explanation": "Short-term money should not be exposed to large falls in value."}
+        ]
+      },
+      {
+        "slug": "diversification", "title": "Why diversification matters", "minutes": 5,
+        "content": {
+          "intro": "No one can know which investment will do best. Diversification means you do not need to.",
+          "sections": [
+            {"heading": "Spreading the risk", "body": "Different kinds of investments, such as deposits, gold, bonds and shares, do well at different times. Holding a mix means one bad result does not damage everything."},
+            {"heading": "Understand before you invest", "body": "Before putting money anywhere, be able to answer: what is it, how does it make money, what could go wrong, what does it cost, and how do I take my money out? If you cannot answer, keep learning before investing."}
+          ],
+          "example": "Two sisters each have ₹50,000. One puts all of it in a single company's shares. The other spreads it across a deposit, a broad mutual fund and a little gold. When that one company struggles, only the first sister's savings suffer badly.",
+          "takeaways": ["Do not put all your money in one place.", "A mix of investments smooths the ups and downs.", "Never invest in something you cannot explain."]
+        },
+        "quiz": [
+          {"key": "q1", "prompt": "Diversification means:",
+           "options": [{"key": "a", "text": "Spreading money across different investments", "correct": true}, {"key": "b", "text": "Investing only in gold"}, {"key": "c", "text": "Changing banks often"}],
+           "explanation": "Spreading reduces the damage any single investment can do."},
+          {"key": "q2", "prompt": "Which question should you be able to answer before investing?",
+           "options": [{"key": "a", "text": "What could go wrong?", "correct": true}, {"key": "b", "text": "Is my neighbour investing?"}, {"key": "c", "text": "Is the advertisement attractive?"}],
+           "explanation": "Understanding the risk is essential before committing money."}
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "credit-loans", "category": "credit_loans", "level": "intermediate", "prerequisite_slug": "banking",
+    "title": "Credit and loans",
+    "summary": "How borrowing works, what lenders look at, and how to borrow responsibly.",
+    "lessons": [
+      {
+        "slug": "how-credit-works", "title": "How credit works", "minutes": 6,
+        "content": {
+          "intro": "Credit is borrowed money that you promise to repay. Used carefully, it helps you reach goals. Used carelessly, it becomes a burden.",
+          "sections": [
+            {"heading": "Credit history and credit score", "body": "Lenders report how you repay loans and credit cards to credit bureaus. A credit score is a summary of that record. Paying on time, every time, is the most important factor. Dhanara cannot see your credit score; you can request your own credit report from a credit bureau."},
+            {"heading": "No history is not bad history", "body": "If you have never borrowed, lenders have little to judge you by. A small loan or card that is repaid fully and on time can begin a positive record."}
+          ],
+          "example": "Anjali takes a small loan for a sewing machine and never misses an EMI. Two years later, her repayment record helps when she applies for a larger business loan.",
+          "takeaways": ["A credit score summarises how you have repaid in the past.", "On-time repayment matters most.", "A thin credit history can be built step by step."]
+        },
+        "quiz": [
+          {"key": "q1", "prompt": "What matters most for a healthy credit history?",
+           "options": [{"key": "a", "text": "Repaying on time", "correct": true}, {"key": "b", "text": "Having many credit cards"}, {"key": "c", "text": "Earning a high salary"}],
+           "explanation": "Repayment behaviour is the main thing a credit history records."},
+          {"key": "q2", "prompt": "Someone who has never borrowed has:",
+           "options": [{"key": "a", "text": "A bad credit history"}, {"key": "b", "text": "Little or no credit history", "correct": true}, {"key": "c", "text": "The best possible score"}],
+           "explanation": "No borrowing means no record yet, which is different from a poor record."}
+        ]
+      },
+      {
+        "slug": "borrowing-wisely", "title": "Borrowing wisely", "minutes": 6,
+        "content": {
+          "intro": "Before taking a loan, look at the total cost and whether the repayments fit comfortably in your budget.",
+          "sections": [
+            {"heading": "EMI, tenure and total cost", "body": "An EMI is the fixed amount you repay each month. A longer tenure lowers the EMI but increases the total interest you pay. Always ask for the total amount repayable and all fees, not only the EMI."},
+            {"heading": "Debt-to-income", "body": "Add up all your monthly loan repayments and divide by your monthly income. Many lenders become cautious when this share goes above roughly 40%. A lower share leaves you room for emergencies."}
+          ],
+          "example": "Priya earns ₹25,000 and already repays ₹6,000 a month. A new loan with a ₹5,000 EMI would take her repayments to ₹11,000, which is 44% of her income, so she chooses a smaller loan.",
+          "takeaways": ["Compare total repayment, not only the EMI.", "Keep total repayments well under half of your income.", "Borrow from regulated lenders and read the terms before signing."]
+        },
+        "quiz": [
+          {"key": "q1", "prompt": "A longer loan tenure usually means:",
+           "options": [{"key": "a", "text": "Lower EMI, more total interest", "correct": true}, {"key": "b", "text": "Lower EMI, less total interest"}, {"key": "c", "text": "No interest"}],
+           "explanation": "Spreading repayment over more months lowers each EMI but interest is charged for longer."},
+          {"key": "q2", "prompt": "Income is ₹20,000 and loan repayments are ₹5,000 a month. What is the debt-to-income share?",
+           "options": [{"key": "a", "text": "5%"}, {"key": "b", "text": "25%", "correct": true}, {"key": "c", "text": "40%"}],
+           "explanation": "₹5,000 ÷ ₹20,000 = 0.25, or 25%."}
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "insurance", "category": "insurance", "level": "beginner", "prerequisite_slug": null,
+    "title": "Insurance essentials",
+    "summary": "What insurance protects, the words used in a policy, and how to read one.",
+    "lessons": [
+      {
+        "slug": "why-insurance", "title": "Why insurance exists", "minutes": 5,
+        "content": {
+          "intro": "Insurance turns a large, unpredictable cost into a small, regular one. Its job is protection, not profit.",
+          "sections": [
+            {"heading": "Sharing risk", "body": "Many people pay a small amount, called a premium. The few who suffer a covered loss receive money from that pool. You hope never to need it, and that is the point."},
+            {"heading": "Common types", "body": "Health insurance helps pay hospital bills. Life insurance supports your family if you are no longer there to earn. Other policies cover vehicles, homes, crops and accidents."}
+          ],
+          "example": "A hospital stay costs Nirmala's family ₹1,20,000. Their health policy, which costs ₹9,000 a year, pays most of it, so they do not have to sell jewellery or borrow.",
+          "takeaways": ["Insurance protects against costs you could not easily afford.", "A premium buys protection for a period, even if you never claim.", "Decide what needs protecting first: health and the family's income."]
+        },
+        "quiz": [
+          {"key": "q1", "prompt": "The main purpose of insurance is to:",
+           "options": [{"key": "a", "text": "Protect against large unexpected costs", "correct": true}, {"key": "b", "text": "Earn high returns"}, {"key": "c", "text": "Replace a savings account"}],
+           "explanation": "Insurance is protection against financial shocks."},
+          {"key": "q2", "prompt": "The regular amount paid for a policy is called the:",
+           "options": [{"key": "a", "text": "Claim"}, {"key": "b", "text": "Premium", "correct": true}, {"key": "c", "text": "Deposit"}],
+           "explanation": "The premium keeps the policy active."}
+        ]
+      },
+      {
+        "slug": "reading-a-policy", "title": "Reading a policy", "minutes": 6,
+        "content": {
+          "intro": "A policy is a contract. A few key terms tell you most of what you need to know.",
+          "sections": [
+            {"heading": "Words to look for", "body": "Sum insured is the most the insurer will pay. Exclusions are situations that are not covered. A waiting period is the time before some cover starts. A nominee is the person who receives the money in a life policy."},
+            {"heading": "Be honest and keep records", "body": "Answer health and other questions truthfully on the form; wrong information can lead to a rejected claim later. Keep the policy document and receipts where your family can find them, and tell your nominee."}
+          ],
+          "example": "Shabnam compares two health policies. The cheaper one excludes maternity and has a four-year waiting period for existing conditions. Knowing this, she can choose with open eyes.",
+          "takeaways": ["Check the sum insured, exclusions and waiting periods.", "Give accurate information when you apply.", "Tell your family where the policy is kept."]
+        },
+        "quiz": [
+          {"key": "q1", "prompt": "What are exclusions?",
+           "options": [{"key": "a", "text": "Situations the policy does not cover", "correct": true}, {"key": "b", "text": "Extra bonuses"}, {"key": "c", "text": "Discounts on the premium"}],
+           "explanation": "Exclusions list what the insurer will not pay for."},
+          {"key": "q2", "prompt": "Why should you answer the application honestly?",
+           "options": [{"key": "a", "text": "It makes the form shorter"}, {"key": "b", "text": "Wrong information can lead to a rejected claim", "correct": true}, {"key": "c", "text": "It lowers inflation"}],
+           "explanation": "Insurers can refuse claims when important facts were not disclosed."}
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "financial-planning", "category": "financial_planning", "level": "intermediate", "prerequisite_slug": "saving-budgeting",
+    "title": "Financial planning",
+    "summary": "Turn hopes into goals with amounts and dates, and plan for the long term.",
+    "lessons": [
+      {
+        "slug": "setting-goals", "title": "Setting financial goals", "minutes": 5,
+        "content": {
+          "intro": "A goal with an amount and a date is something you can plan for. A wish without them is not.",
+          "sections": [
+            {"heading": "Make goals specific", "body": "State what you want, how much it costs and by when. Then divide the amount by the number of months to see what to save each month."},
+            {"heading": "Short, medium and long term", "body": "Short-term goals are within a year or two, medium-term within about five years, and long-term beyond that. Each needs a different place to keep the money, because the time available changes how much risk is sensible."}
+          ],
+          "example": "\"I want a sewing business\" becomes \"I need ₹60,000 for a machine and materials in 20 months\", which means saving ₹3,000 a month.",
+          "takeaways": ["Give every goal an amount and a date.", "Break big goals into a monthly saving figure.", "Your own goals count, not only the family's."]
+        },
+        "quiz": [
+          {"key": "q1", "prompt": "You need ₹24,000 in 12 months. How much should you save each month?",
+           "options": [{"key": "a", "text": "₹1,000"}, {"key": "b", "text": "₹2,000", "correct": true}, {"key": "c", "text": "₹12,000"}],
+           "explanation": "₹24,000 ÷ 12 months = ₹2,000 a month."},
+          {"key": "q2", "prompt": "Which is a specific goal?",
+           "options": [{"key": "a", "text": "Save ₹30,000 for a laptop by next June", "correct": true}, {"key": "b", "text": "Have more money"}, {"key": "c", "text": "Spend wisely"}],
+           "explanation": "It has an amount and a date."}
+        ]
+      },
+      {
+        "slug": "planning-ahead", "title": "Planning for the long term", "minutes": 6,
+        "content": {
+          "intro": "Long-term planning is about making sure the future you is looked after, whatever happens.",
+          "sections": [
+            {"heading": "Start early, start small", "body": "Because of compounding, a small amount saved regularly over many years can grow larger than a big amount saved late. The best time to start is as early as you can; the next best time is now."},
+            {"heading": "A simple order of priorities", "body": "A commonly taught order is: build an emergency fund, get basic health and life cover, repay costly debt, and then invest for long-term goals such as retirement or children's education."}
+          ],
+          "example": "Geeta starts saving ₹1,000 a month at 25. Her cousin starts saving ₹2,000 a month at 40. Depending on the growth rate, Geeta can still end up with more by 60, because her money had fifteen more years to grow.",
+          "takeaways": ["Time matters more than the amount when you begin.", "Protect yourself first, then invest.", "Review your plan once a year or when life changes."]
+        },
+        "quiz": [
+          {"key": "q1", "prompt": "Why does starting early help?",
+           "options": [{"key": "a", "text": "Compounding has more time to work", "correct": true}, {"key": "b", "text": "Prices fall over time"}, {"key": "c", "text": "Banks reward age"}],
+           "explanation": "More years means more rounds of interest on interest."},
+          {"key": "q2", "prompt": "Which usually comes first?",
+           "options": [{"key": "a", "text": "Risky investments"}, {"key": "b", "text": "An emergency fund", "correct": true}, {"key": "c", "text": "A luxury purchase"}],
+           "explanation": "A safety cushion keeps emergencies from undoing every other plan."}
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "digital-safety", "category": "digital_safety", "level": "beginner", "prerequisite_slug": null,
+    "title": "Digital financial safety",
+    "summary": "Recognise common frauds and protect your accounts, PINs and OTPs.",
+    "lessons": [
+      {
+        "slug": "spotting-fraud", "title": "Spotting common frauds", "minutes": 5,
+        "content": {
+          "intro": "Fraudsters rely on hurry and fear. Slowing down is your strongest protection.",
+          "sections": [
+            {"heading": "Warning signs", "body": "Be suspicious of calls or messages that create urgency (\"your account will be blocked today\"), promise prizes or very high returns, ask you to install an app, or ask for an OTP, PIN or password."},
+            {"heading": "What genuine organisations do not do", "body": "Banks do not ask for your OTP, PIN, full card number or password by phone, SMS or chat. If in doubt, end the call and contact the bank using the number printed on your card or passbook."}
+          ],
+          "example": "A caller tells Sarita her KYC has expired and her account will close unless she shares the OTP now. She hangs up and calls her branch, which confirms nothing is wrong.",
+          "takeaways": ["Urgency, prizes and secrecy are warning signs.", "Never share an OTP, PIN or password.", "When unsure, stop and call the official number yourself."]
+        },
+        "quiz": [
+          {"key": "q1", "prompt": "A message says you won a lottery you never entered and asks for a fee. This is:",
+           "options": [{"key": "a", "text": "Good luck"}, {"key": "b", "text": "A common fraud", "correct": true}, {"key": "c", "text": "A bank offer"}],
+           "explanation": "Genuine prizes do not require you to pay first."},
+          {"key": "q2", "prompt": "What should you do if a caller pressures you to act immediately?",
+           "options": [{"key": "a", "text": "End the call and check using an official number", "correct": true}, {"key": "b", "text": "Do as they say quickly"}, {"key": "c", "text": "Share only the OTP"}],
+           "explanation": "Pressure is a tactic. Verifying independently removes it."}
+        ]
+      },
+      {
+        "slug": "protecting-accounts", "title": "Protecting your accounts", "minutes": 5,
+        "content": {
+          "intro": "A few steady habits protect your money far better than worrying.",
+          "sections": [
+            {"heading": "Everyday habits", "body": "Use a screen lock on your phone and a different PIN for payments. Install apps only from the official app store. Keep SMS or app alerts on so you see every transaction."},
+            {"heading": "If something goes wrong", "body": "Act quickly: contact your bank to block the card or account, and report cyber fraud through the official national helpline or portal. Reporting early improves the chance of stopping a transfer. Being cheated is not your fault, and reporting it is nothing to be ashamed of."}
+          ],
+          "example": "Mary notices an alert for a payment she did not make. She calls her bank within minutes to block the card and files a report, which helps the bank act on the transaction.",
+          "takeaways": ["Lock your phone and keep payment PINs private.", "Keep transaction alerts on.", "Report fraud immediately to your bank and the official cyber-crime helpline."]
+        },
+        "quiz": [
+          {"key": "q1", "prompt": "Where should you install banking apps from?",
+           "options": [{"key": "a", "text": "A link sent on chat"}, {"key": "b", "text": "The official app store", "correct": true}, {"key": "c", "text": "Any website"}],
+           "explanation": "Links in messages can lead to fake apps that steal information."},
+          {"key": "q2", "prompt": "You see a payment you did not make. What comes first?",
+           "options": [{"key": "a", "text": "Wait a week to see if it reverses"}, {"key": "b", "text": "Contact your bank immediately", "correct": true}, {"key": "c", "text": "Post about it online"}],
+           "explanation": "Fast reporting gives the best chance of limiting the loss."}
+        ]
+      }
+    ]
+  }
+]
