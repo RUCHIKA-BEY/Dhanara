@@ -16,6 +16,8 @@ same-site, HttpOnly cookie and no CORS setup is needed.
 | File | Purpose |
 |---|---|
 | `vercel.json` | Builds the frontend, declares the Python function, routes `/api/*` to it and everything else to the React app |
+| `package.json` (root) | Convenience scripts (`npm run build`, `npm run dev`) that run inside `frontend/`; it has no dependencies of its own |
+| `frontend/vercel.json` | Used only if a Vercel project's Root Directory is `frontend` (frontend-only deployment, see below) |
 | `api/index.py` | The function entrypoint: makes `backend/app` importable and exposes the FastAPI `app` |
 | `requirements.txt` (root) | Python packages Vercel installs for the function (runtime only) |
 | `.python-version` | Pins Python 3.12 (Vercel's default and best-supported version) |
@@ -49,9 +51,18 @@ git push -u origin main
 
 1. In the Vercel dashboard choose **Add New → Project** and import the `Dhanara`
    repository.
-2. Leave **Root Directory** as the repository root and **Framework Preset** as
+2. Leave **Root Directory** empty (the repository root) and **Framework Preset** as
    *Other*. Leave the build and output settings alone: `vercel.json` sets them.
 3. Do not deploy yet, or let the first deployment fail. It needs the database below.
+
+If the project already exists, open **Settings → Build and Deployment** and check:
+
+| Setting | Must be |
+|---|---|
+| Root Directory | empty (repository root). `frontend` deploys the website without the API. |
+| Framework Preset | *Other* (`vercel.json` sets `"framework": null`, which takes precedence) |
+| Build / Install / Output overrides | off; `vercel.json` provides all three |
+| Node.js Version | 20.x or newer (Vite 7 needs Node 20.19+) |
 
 ### 3. Add a PostgreSQL database
 
@@ -134,6 +145,55 @@ fails, the error and traceback appear under the deployment's **Logs** tab.
 - **Content changes** (questions, lessons, translations of content): edit the JSON
   under `backend/app/seed/content/`, push, and re-run the seed command.
 
+## How the build installs Vite
+
+`vite` (and TypeScript, Tailwind, PostCSS) are **devDependencies** of
+`frontend/package.json`, because they are only needed to build the site. Two
+things can stop them from being installed, and both produce
+`vite: command not found` / `exited with 127`:
+
+1. **Installing in the wrong folder.** There are no Node packages at the
+   repository root. If Vercel runs its default `npm install` at the root and then
+   `vite build`, nothing is installed and `vite` does not exist. `vercel.json`
+   therefore installs inside `frontend/` (`npm ci --prefix frontend ...`).
+2. **`NODE_ENV=production` during install.** npm then skips devDependencies, so
+   `vite` is missing even inside `frontend/`. Both `vercel.json` files pass
+   `--include=dev`, which installs them regardless. Still, do not add
+   `NODE_ENV` as a Vercel environment variable: Vite sets the right mode itself.
+
+`npm ci` installs exactly what `frontend/package-lock.json` records, so builds
+are reproducible. Commit the lockfile whenever you add or update a package.
+
+## Deploying only the frontend
+
+Setting **Root Directory** to `frontend` deploys the website on its own, using
+`frontend/vercel.json` (the root `vercel.json` is then ignored). The landing
+page and language selection work, but there is no API: everything that needs
+an account fails. Use this for design previews, not for the real app.
+
+To connect a frontend-only project to an API deployed elsewhere, add a rewrite
+at the top of `rewrites` in `frontend/vercel.json`, before the existing one:
+
+```json
+{ "source": "/api/(.*)", "destination": "https://YOUR-API-PROJECT.vercel.app/api/$1" }
+```
+
+Vercel then forwards API calls from the website's own domain. The browser
+still sees a single site, so the HttpOnly login cookie keeps working. Pointing
+`VITE_API_BASE_URL` at another domain instead would make the cookie cross-site,
+and browsers would not send it.
+
+## Troubleshooting
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `vite: command not found`, `exited with 127` | The pushed commit has no `vercel.json`, Root Directory/overrides are wrong, or `NODE_ENV=production` is set | Push the latest `main`; check the settings table in step 2; remove `NODE_ENV` |
+| `npm ci` fails: lockfile out of sync | `frontend/package.json` changed without updating the lockfile | Run `npm install` in `frontend/` and commit `package-lock.json` |
+| Every `/api/...` returns 500, logs say `DATABASE_URL is not set to a PostgreSQL database` | No database variable for this environment (often a Preview deployment) | Add `DATABASE_URL` (step 3) and redeploy |
+| `/api/...` returns 404 | Root Directory is `frontend`, so the Python function is not part of the deployment | Clear Root Directory |
+| Login works, then every request says "Please log in" | `ENVIRONMENT=production` without HTTPS (only possible off Vercel), or the API is on another domain | Use the Vercel domain over HTTPS; keep the site and API on one domain |
+| A page refresh on `/dashboard` shows Vercel's 404 page | The SPA rewrite is missing | Keep the `"/(.*)" → "/index.html"` rewrite last in `vercel.json` |
+
 ## Limits to know about on Vercel
 
 | Limit | Effect on Dhanara |
@@ -148,7 +208,9 @@ fails, the error and traceback appear under the deployment's **Logs** tab.
 
 This configuration follows Vercel's documentation (Python runtime and
 `vercel.json` reference, read in November 2026). The parts that could be checked
-locally pass: 77 backend tests, the frontend build, and the entrypoint serving
-the API from the repository root. The app has **not yet run on PostgreSQL** or
+locally pass: 77 backend tests, the entrypoint serving the API from the
+repository root, and the build commands from both `vercel.json` files, run in a
+clean copy of the repository with no `node_modules` (also with
+`NODE_ENV=production` set). The app has **not yet run on PostgreSQL** or
 on Vercel itself, so do the step 6 checks on the first deployment, ideally against
 a fresh Neon database before real users arrive.

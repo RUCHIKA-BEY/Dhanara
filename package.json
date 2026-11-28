@@ -1,0 +1,12 @@
+{
+  "name": "dhanara",
+  "private": true,
+  "description": "Root scripts for the Dhanara monorepo. The frontend lives in frontend/, the API in backend/ (deployed through api/index.py).",
+  "scripts": {
+    "install:frontend": "npm ci --prefix frontend --include=dev",
+    "build": "npm run build --prefix frontend",
+    "dev": "npm run dev --prefix frontend",
+    "test": "npm test --prefix frontend",
+    "lint": "npm run lint --prefix frontend"
+  }
+}

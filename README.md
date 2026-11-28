@@ -28,6 +28,7 @@ frontend/   React + TypeScript + Vite + Tailwind (src/, public/)
 docs/       ARCHITECTURE, DATABASE (ER diagram), API, SECURITY, DEPLOYMENT, DEVELOPMENT_ROADMAP
 api/index.py         Vercel entrypoint for the API
 vercel.json          Vercel build, function and routing configuration
+package.json         root scripts: npm run build / dev / test (run inside frontend/)
 requirements.txt     Python packages for the Vercel function
 docker-compose.yml   PostgreSQL + API
 .env.example         every setting, explained
