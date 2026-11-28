@@ -3,7 +3,7 @@
 from collections.abc import Iterator
 from datetime import datetime, timezone
 
-from sqlalchemy import DateTime, create_engine
+from sqlalchemy import DateTime, create_engine, event
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
 from sqlalchemy.pool import NullPool
 
@@ -30,6 +30,17 @@ class TimestampMixin:
     )
 
 
+def enable_sqlite_foreign_keys(sqlite_engine) -> None:
+    """SQLite ignores foreign keys (and so ON DELETE CASCADE) unless asked on every
+    connection. PostgreSQL always enforces them; this makes SQLite behave the same."""
+
+    @event.listens_for(sqlite_engine, "connect")
+    def _on_connect(dbapi_connection, _record):
+        cursor = dbapi_connection.cursor()
+        cursor.execute("PRAGMA foreign_keys=ON")
+        cursor.close()
+
+
 def _make_engine():
     settings = get_settings()
     url = settings.database_url
@@ -43,7 +54,9 @@ def _make_engine():
                 "environment variables. See docs/DEPLOYMENT.md."
             )
         # FastAPI may use a session from a different thread than the one that made it.
-        return create_engine(url, connect_args={"check_same_thread": False})
+        sqlite_engine = create_engine(url, connect_args={"check_same_thread": False})
+        enable_sqlite_foreign_keys(sqlite_engine)
+        return sqlite_engine
     if settings.is_serverless:
         # Many short-lived function instances each holding a pool would exhaust
         # the database's connection limit. Open a connection per request instead

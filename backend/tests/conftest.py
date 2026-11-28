@@ -7,7 +7,7 @@ from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
 from app.core.config import get_settings
-from app.core.database import Base, get_db
+from app.core.database import Base, enable_sqlite_foreign_keys, get_db
 from app.core.rate_limit import reset_rate_limits
 from app.main import app
 from app.models import Question
@@ -22,6 +22,7 @@ def db():
     engine = create_engine(
         "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
     )
+    enable_sqlite_foreign_keys(engine)  # enforce FKs and cascades, as PostgreSQL does
     Base.metadata.create_all(engine)
     session = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)()
     seed_all(session)

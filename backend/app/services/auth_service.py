@@ -41,6 +41,7 @@ def to_user_out(user: User) -> UserOut:
         display_name=user.display_name,
         created_at=user.created_at,
         deletion_requested=user.deletion_requested_at is not None,
+        is_demo=user.is_demo,
         profile=user.profile,
     )
 
@@ -91,12 +92,13 @@ def authenticate(db: Session, mobile_id: str, password: str, ip: str | None) -> 
     return user
 
 
-def start_session(db: Session, user: User, response: Response) -> None:
+def start_session(db: Session, user: User, response: Response,
+                  ttl_hours: int | None = None) -> None:
     """Create a session row and set the session + CSRF cookies on the response."""
     settings = get_settings()
     token = new_session_token()
     csrf = new_csrf_token()
-    ttl = timedelta(hours=settings.session_ttl_hours)
+    ttl = timedelta(hours=ttl_hours or settings.session_ttl_hours)
     db.add(
         UserSession(
             user_id=user.id,
@@ -160,6 +162,10 @@ def reset_password(db: Session, mobile_id: str, recovery_code: str, new_password
 
 def change_password(db: Session, user: User, current: str, new: str,
                     keep_session: UserSession) -> None:
+    if user.is_demo:
+        # Shared-looking demo data must not become someone's private account.
+        raise api_error(status.HTTP_403_FORBIDDEN, "demo_restricted",
+                        "This is not available in a demo account.")
     if not verify_secret(current, user.password_hash):
         raise api_error(status.HTTP_400_BAD_REQUEST, "wrong_password",
                         "Your current password is not correct.")

@@ -3,7 +3,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Index, String, Text, Uuid
+from sqlalchemy import Boolean, DateTime, ForeignKey, Index, String, Text, Uuid, false
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base, TimestampMixin, utcnow
@@ -18,6 +18,8 @@ class User(Base, TimestampMixin):
     password_hash: Mapped[str] = mapped_column(String(255))
     recovery_code_hash: Mapped[str] = mapped_column(String(255))
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+    # Temporary "Try a demo" accounts: no usable password, deleted after a day.
+    is_demo: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false(), index=True)
     # Set when the user asks for deletion; an operator job would purge after a grace period.
     deletion_requested_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 

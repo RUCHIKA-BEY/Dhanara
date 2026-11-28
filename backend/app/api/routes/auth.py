@@ -3,8 +3,15 @@
 from fastapi import APIRouter, Depends, Request, Response, status
 from sqlalchemy.orm import Session
 
+from app.core.config import get_settings
 from app.core.database import get_db
-from app.core.dependencies import get_client_ip, get_current_session, get_current_user
+from app.core.dependencies import (
+    api_error,
+    get_client_ip,
+    get_current_session,
+    get_current_user,
+    get_language,
+)
 from app.core.rate_limit import rate_limit
 from app.models import User, UserSession
 from app.schemas.auth import (
@@ -17,7 +24,7 @@ from app.schemas.auth import (
     RegisterResponse,
     UserOut,
 )
-from app.services import auth_service
+from app.services import auth_service, demo_service
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
@@ -44,6 +51,28 @@ def login(data: LoginRequest, request: Request, response: Response,
           db: Session = Depends(get_db)):
     user = auth_service.authenticate(db, data.mobile_id, data.password, get_client_ip(request))
     auth_service.start_session(db, user, response)
+    return auth_service.to_user_out(user)
+
+
+@router.post(
+    "/demo",
+    response_model=UserOut,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(rate_limit("demo", 20, 3600))],
+)
+def start_demo(request: Request, response: Response, lang: str = Depends(get_language),
+               db: Session = Depends(get_db)):
+    """Create a private, pre-filled demo account and sign the visitor into it.
+
+    The account and everything in it are deleted after DEMO_TTL_HOURS (24 by
+    default); the session expires at the same time.
+    """
+    settings = get_settings()
+    if not settings.demo_enabled:
+        raise api_error(status.HTTP_404_NOT_FOUND, "demo_disabled",
+                        "The demo is not available on this server.")
+    user = demo_service.create_demo_user(db, lang, get_client_ip(request))
+    auth_service.start_session(db, user, response, ttl_hours=settings.demo_ttl_hours)
     return auth_service.to_user_out(user)
 
 

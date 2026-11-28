@@ -86,6 +86,7 @@ class UserOut(BaseModel):
     display_name: str
     created_at: datetime
     deletion_requested: bool
+    is_demo: bool = False
     profile: ProfileOut
 
 

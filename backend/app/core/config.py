@@ -30,7 +30,12 @@ class Settings(BaseSettings):
     gemini_model: str = "gemini-2.5-flash"
     sarvam_api_key: str = ""
 
-    # Development-only demo account (created by the seed script, never in production).
+    # "Try a demo account": each visitor gets a private, pre-filled temporary
+    # account. Works in production; set DEMO_ENABLED=false to switch it off.
+    demo_enabled: bool = True
+    demo_ttl_hours: int = 24
+
+    # Fixed development-only login (created by the seed script, never in production).
     demo_mobile_id: str = "DH00000001"
     demo_password: str = ""
 
