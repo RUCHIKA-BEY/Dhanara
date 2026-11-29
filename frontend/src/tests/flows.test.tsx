@@ -229,3 +229,56 @@ describe("assessment flow", () => {
     expect(screen.getByRole("button", { name: "Next" })).toBeDisabled();
   });
 });
+
+describe("demo account", () => {
+  it("signs straight into a demo and shows the demo banner", async () => {
+    const user = userEvent.setup();
+    routes = {
+      ...routes,
+      "POST /api/auth/demo": [201, { ...USER, is_demo: true }],
+      "GET /api/users/me/dashboard": [200, DASHBOARD],
+      "GET /api/learning/achievements": [200, []],
+    };
+    renderApp("/login");
+
+    await user.click(await screen.findByRole("button", { name: "Try a demo account" }));
+    expect(await screen.findByRole("heading", { name: "Hello, Asha" })).toBeInTheDocument();
+    expect(screen.getByRole("note")).toHaveTextContent("You are exploring a demo account");
+    expect(screen.getByRole("link", { name: "Create your own account" })).toHaveAttribute("href", "/register");
+    // No password was typed or sent: the demo needs none.
+    const demoCall = fetchMock.mock.calls.find(([url]) => url === "/api/auth/demo");
+    expect(demoCall?.[1]?.body).toBeUndefined();
+  });
+
+  it("explains when the demo is switched off", async () => {
+    const user = userEvent.setup();
+    routes["POST /api/auth/demo"] = [404, { code: "demo_disabled" }];
+    renderApp("/login");
+    await user.click(await screen.findByRole("button", { name: "Try a demo account" }));
+    expect(await screen.findByText("The demo is not available right now. Please create an account instead."))
+      .toBeInTheDocument();
+  });
+
+  it("hides the password form for demo accounts", async () => {
+    const user = userEvent.setup();
+    routes = {
+      "GET /api/users/me": [200, { ...USER, is_demo: true }],
+      "GET /api/learning/achievements": [200, []],
+    };
+    renderApp("/profile");
+    await user.click(await screen.findByRole("tab", { name: "Security" }));
+    expect(screen.getByText(/Password changes are turned off in demo accounts/)).toBeInTheDocument();
+    expect(screen.queryByLabelText(/Current password/)).not.toBeInTheDocument();
+  });
+
+  it("shows no demo banner for a regular account", async () => {
+    routes = {
+      "GET /api/users/me": [200, { ...USER, is_demo: false }],
+      "GET /api/users/me/dashboard": [200, DASHBOARD],
+      "GET /api/learning/achievements": [200, []],
+    };
+    renderApp("/dashboard");
+    expect(await screen.findByRole("heading", { name: "Hello, Asha" })).toBeInTheDocument();
+    expect(screen.queryByText(/You are exploring a demo account/)).not.toBeInTheDocument();
+  });
+});

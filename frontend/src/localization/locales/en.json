@@ -68,7 +68,9 @@
     "audio_too_large": "That recording is too long. Please try a shorter one.",
     "try_again": "Please try again.",
     "assessment_incomplete": "Please answer all the questions first.",
-    "copyFailed": "Could not copy. Please write it down instead."
+    "copyFailed": "Could not copy. Please write it down instead.",
+    "demo_disabled": "The demo is not available right now. Please create an account instead.",
+    "demo_restricted": "This is not available in a demo account."
   },
   "validation": {
     "required": "This field is required.",
@@ -250,7 +252,8 @@
       "changed": "Password changed. Other devices have been signed out.",
       "account": "Your account",
       "memberSince": "Member since",
-      "sessionNote": "You stay signed in on this device for 7 days unless you log out."
+      "sessionNote": "You stay signed in on this device for 7 days unless you log out.",
+      "demoNote": "Password changes are turned off in demo accounts. Create your own account to set a password."
     },
     "privacy": {
       "consents": "Consent records",
@@ -586,6 +589,13 @@
       "read": "I read the terms and ask questions before I sign.",
       "learnMore": "Learn about credit and loans"
     }
+  },
+  "demo": {
+    "try": "Try a demo account",
+    "or": "or",
+    "hint": "No sign-up needed. You get your own sample learner with real progress to explore. It is deleted after 24 hours.",
+    "banner": "You are exploring a demo account with sample progress. It will be deleted after 24 hours.",
+    "createAccount": "Create your own account"
   },
   "notFound": {
     "title": "Page not found",

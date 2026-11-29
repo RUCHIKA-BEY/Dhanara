@@ -15,6 +15,7 @@ mentor, and understand credit readiness. English, Hindi, Kannada, Tamil, Telugu.
 | Assessment | 20 adaptive questions from a versioned bank of 30; literacy, confidence and risk scores; profile, strengths, gaps, recommendations; full history. |
 | Learning | 8 modules, 16 lessons with examples, takeaways and server-graded quizzes; streaks, points, 7 badges. |
 | Dashboard | Scores with explanations, progress, recommendations, activity, three charts. New users see an invitation, not invented numbers. |
+| Demo account | "Try a demo account" on the landing and login pages: a private, pre-filled account per visitor, no sign-up, deleted after 24 hours. |
 | AI mentor | Chat with saved history through the backend. Gemini when a key is set; clearly labelled demo mode otherwise. Voice through Sarvam when a key is set. |
 | Credit insights | Educational readiness estimate with per-factor explanation; inputs are not stored. |
 | Profile | Preferences, language, notifications, consent records, deletion request, history. |
@@ -44,6 +45,24 @@ The repository is ready for Vercel: one project serves the React app and the API
 from the same domain, with PostgreSQL from Neon or Supabase. Follow
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). It takes about fifteen minutes, mostly
 creating the database and setting environment variables.
+
+## Demo account
+
+Click **Try a demo account** on the landing page or the login page. Each click
+creates a private account for that visitor, already filled with a realistic
+history: two completed assessments showing improvement, four finished lessons,
+two quizzes, a 3-day streak, five badges and a mentor conversation. Then it signs
+the visitor in.
+
+- **Real data, not mock-ups:** the history is produced by driving the real
+  assessment, scoring and learning engines with scripted answers
+  (`backend/app/services/demo_service.py`), so every number on the dashboard was
+  calculated by the same code a real user goes through.
+- **Private:** visitors never share an account, so nobody can change or delete
+  the demo for someone else.
+- **Temporary:** a demo account cannot set a password, and it is deleted with all
+  its data 24 hours after it was created.
+- **Switch off** with `DEMO_ENABLED=false`; change the lifetime with `DEMO_TTL_HOURS`.
 
 ## Run it
 
@@ -122,7 +141,9 @@ in `backend/.env`, then run the same `alembic upgrade head` and seed commands.
 |---|---|
 | `GEMINI_API_KEY` | Mentor answers come from Gemini instead of demo mode |
 | `SARVAM_API_KEY` | Enables the microphone button and "Listen" in the mentor |
-| `DEMO_PASSWORD` | The seed script creates the demo login `DH00000001` with this password (development only) |
+| `DEMO_ENABLED` | `true` by default; `false` switches the demo off, and the button then explains that the demo is unavailable |
+| `DEMO_TTL_HOURS` | How long demo accounts live (default 24) |
+| `DEMO_PASSWORD` | The seed script also creates a fixed development login `DH00000001` with this password (development only, never in production) |
 
 ## Tests and checks
 

@@ -88,7 +88,10 @@ In **Settings → Environment Variables**:
 | `GEMINI_MODEL` | `gemini-2.5-flash` | Optional |
 | `SARVAM_API_KEY` | your key | Optional; enables voice in the mentor |
 
-Do **not** set `DEMO_PASSWORD` in production, and never commit any of these values.
+| `DEMO_ENABLED` | `true` (default) or `false` | Optional; turns the "Try a demo account" button's backend on or off |
+
+Do **not** set `DEMO_PASSWORD` in production (it creates a fixed development
+login), and never commit any of these values.
 
 **Preview deployments:** every branch and pull request gets its own preview URL.
 If `DATABASE_URL` is also enabled for *Preview*, previews read and write the
@@ -136,6 +139,13 @@ Register a test account, take the assessment and complete a lesson. If something
 fails, the error and traceback appear under the deployment's **Logs** tab.
 
 ## Everyday workflow after the first deploy
+
+> **Upgrading an existing deployment to the demo-account version?** It adds
+> migration `0002` (a `users.is_demo` column). Run the step 5 `alembic upgrade
+> head` command against your database **before** pushing the code. The new code
+> reads that column, so deploying first makes every API request fail until the
+> migration runs. Running the migration first is safe: the old code ignores the
+> new column.
 
 - **Code changes:** push to `main`; Vercel builds and deploys automatically.
 - **Database model changes:** create a migration locally
@@ -190,6 +200,8 @@ and browsers would not send it.
 | `vite: command not found`, `exited with 127` | The pushed commit has no `vercel.json`, Root Directory/overrides are wrong, or `NODE_ENV=production` is set | Push the latest `main`; check the settings table in step 2; remove `NODE_ENV` |
 | `npm ci` fails: lockfile out of sync | `frontend/package.json` changed without updating the lockfile | Run `npm install` in `frontend/` and commit `package-lock.json` |
 | Every `/api/...` returns 500, logs say `DATABASE_URL is not set to a PostgreSQL database` | No database variable for this environment (often a Preview deployment) | Add `DATABASE_URL` (step 3) and redeploy |
+| Every `/api/...` returns 500 after an update, logs mention `column users.is_demo does not exist` | Code deployed before its migration | Run `alembic upgrade head` (step 5) against the database, then redeploy |
+| "Try a demo account" says the demo is unavailable | `DEMO_ENABLED=false` | Remove the variable or set it to `true`, then redeploy |
 | `/api/...` returns 404 | Root Directory is `frontend`, so the Python function is not part of the deployment | Clear Root Directory |
 | Login works, then every request says "Please log in" | `ENVIRONMENT=production` without HTTPS (only possible off Vercel), or the API is on another domain | Use the Vercel domain over HTTPS; keep the site and API on one domain |
 | A page refresh on `/dashboard` shows Vercel's 404 page | The SPA rewrite is missing | Keep the `"/(.*)" → "/index.html"` rewrite last in `vercel.json` |

@@ -18,6 +18,8 @@ export interface User {
   display_name: string;
   created_at: string;
   deletion_requested: boolean;
+  /** A temporary "Try a demo account" user, deleted after 24 hours. */
+  is_demo: boolean;
   profile: Profile;
 }
 

@@ -46,6 +46,27 @@ stored only as a hash. Resetting the password consumes it and issues a new one.
 That is the cost of not collecting an email address or phone number; the roadmap
 lists optional verified recovery channels.
 
+## Demo accounts
+
+"Try a demo account" creates an account without a sign-up, so it is designed to
+be harmless:
+
+- **One account per visitor:** nothing is shared, so one visitor cannot spoil the
+  demo for another.
+- **No way in except the session it was created with:** the password and
+  recovery code are random secrets that are hashed and never shown, and changing
+  the password is refused (`403 demo_restricted`).
+- **Short-lived:** the session and the account expire after 24 hours, and the
+  data is deleted.
+- **No personal data and no consent records:** everything is generated. The
+  visitor has not agreed to anything, so no consent is recorded on their behalf.
+- **No external AI call** while the demo is created, so it cannot be used to
+  spend AI credits.
+- **Abuse:** creation is rate limited (20 per hour per IP, per function instance)
+  and audited (`demo_started`). A distributed flood could still fill the database
+  with up to a day's worth of demo accounts; a shared rate limiter or a CAPTCHA
+  would be the next step if that happens.
+
 ## Privacy
 
 - **Minimal data:** a display name and broad categories (age bracket, education,

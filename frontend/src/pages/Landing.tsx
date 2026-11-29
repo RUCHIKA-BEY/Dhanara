@@ -11,6 +11,7 @@ import { Link } from "react-router-dom";
 import { Brand, LanguageSwitcher } from "../components/LanguageSwitcher";
 import { ButtonLink } from "../components/ui/Button";
 import { Badge } from "../components/ui/Display";
+import { DemoButton } from "../features/auth/DemoButton";
 import { useI18n } from "../localization/I18nProvider";
 import { LANGUAGES } from "../localization/languageManager";
 
@@ -57,6 +58,7 @@ export function Landing() {
               <ButtonLink to="/login" variant="secondary">
                 {t("auth.login.submit")}
               </ButtonLink>
+              <DemoButton variant="ghost" />
             </div>
             <p className="mt-4 text-sm text-text-muted">{t("landing.hero.note")}</p>
           </div>

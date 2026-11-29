@@ -11,6 +11,7 @@ import {
   House,
   LogOut,
   MessageCircle,
+  Sparkles,
   UserRound,
 } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -145,6 +146,7 @@ function ProfileMenu() {
 
 export function AppShell() {
   const { t } = useI18n();
+  const { user } = useAuth();
   const online = useOnline();
   const location = useLocation();
   const mainRef = useRef<HTMLElement>(null);
@@ -199,6 +201,16 @@ export function AppShell() {
           <ProfileMenu />
         </div>
       </header>
+
+      {user?.is_demo && (
+        <div role="note" className="notice mx-4 mt-4 flex-wrap items-center md:mx-8">
+          <Sparkles size={18} aria-hidden="true" className="shrink-0" />
+          <span className="flex-1">{t("demo.banner")}</span>
+          <Link to="/register" className="inline-flex min-h-11 items-center font-semibold underline">
+            {t("demo.createAccount")}
+          </Link>
+        </div>
+      )}
 
       {!online && (
         <div role="status" className="notice notice--warning mx-4 mt-4 md:mx-8">

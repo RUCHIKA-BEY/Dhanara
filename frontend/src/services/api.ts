@@ -44,6 +44,9 @@ export const authApi = {
       body: { mobile_id, password },
       redirectOn401: false, // a 401 here means "wrong password", not "session expired"
     }),
+  /** Create a private, pre-filled demo account and sign into it. */
+  demo: () =>
+    request<User>("/api/auth/demo", { method: "POST", redirectOn401: false }),
   logout: () => api.post<void>("/api/auth/logout"),
   me: (signal?: AbortSignal) => request<User>("/api/users/me", { signal, redirectOn401: false }),
   resetPassword: (body: { mobile_id: string; recovery_code: string; new_password: string }) =>

@@ -39,6 +39,7 @@ frontend translates by `code`, so `message` is only a developer aid.
 |---|---|---|
 | POST | `/api/auth/register` | Create account. Returns the user **and the recovery code (shown once)**. |
 | POST | `/api/auth/login` | `{mobile_id, password}` → user; sets cookies. |
+| POST | `/api/auth/demo` | Create a private, pre-filled demo account and sign in (rate limited: 20 per hour). `404 demo_disabled` when `DEMO_ENABLED=false`. |
 | POST | `/api/auth/logout` 🔒 | End this session. |
 | GET | `/api/auth/me` 🔒 | Current user. |
 | POST | `/api/auth/password/reset` | `{mobile_id, recovery_code, new_password}` → new recovery code. |
@@ -127,6 +128,7 @@ rather than numeric ID.
 |---|---|
 | register | 10 / hour |
 | login | 10 / 5 minutes |
+| demo account | 20 / hour |
 | password reset | 5 / 15 minutes |
 | mentor chat | 20 / minute |
 | mentor voice | 10 / minute |

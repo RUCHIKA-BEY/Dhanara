@@ -16,6 +16,7 @@ import {
   type FieldErrors,
 } from "../../utils/validation";
 import { useSignIn } from "./AuthContext";
+import { DemoButton } from "./DemoButton";
 
 function FormError({ message }: { message: string }) {
   if (!message) return null;
@@ -130,6 +131,10 @@ export function Login() {
           </Link>
         </p>
       </form>
+      <div className="mt-2 border-t border-border pt-5">
+        <DemoButton block />
+        <p className="mt-2 text-center text-sm text-text-muted">{t("demo.hint")}</p>
+      </div>
     </AuthCard>
   );
 }

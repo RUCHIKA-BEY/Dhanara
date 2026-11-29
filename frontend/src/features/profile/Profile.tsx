@@ -144,42 +144,49 @@ function Security({ user }: { user: User }) {
 
   return (
     <div className="grid gap-4 lg:grid-cols-2">
-      <Card>
-        <h2 className="mb-4 text-h3">{t("profile.security.changePassword")}</h2>
-        <form onSubmit={submit} noValidate className="space-y-4">
-          <TextField
-            label={t("profile.security.current")}
-            type="password"
-            autoComplete="current-password"
-            value={form.current}
-            onChange={(event) => setForm({ ...form, current: event.target.value })}
-            error={errors.current_password}
-            required
-          />
-          <TextField
-            label={t("auth.newPassword")}
-            hint={t("auth.passwordHint")}
-            type="password"
-            autoComplete="new-password"
-            value={form.next}
-            onChange={(event) => setForm({ ...form, next: event.target.value })}
-            error={errors.new_password}
-            required
-          />
-          <TextField
-            label={t("auth.confirmPassword")}
-            type="password"
-            autoComplete="new-password"
-            value={form.confirm}
-            onChange={(event) => setForm({ ...form, confirm: event.target.value })}
-            error={errors.confirm}
-            required
-          />
-          <Button type="submit" loading={busy}>
-            {t("profile.security.changePassword")}
-          </Button>
-        </form>
-      </Card>
+      {user.is_demo ? (
+        <Card>
+          <h2 className="mb-2 text-h3">{t("profile.security.changePassword")}</h2>
+          <p className="notice">{t("profile.security.demoNote")}</p>
+        </Card>
+      ) : (
+        <Card>
+          <h2 className="mb-4 text-h3">{t("profile.security.changePassword")}</h2>
+          <form onSubmit={submit} noValidate className="space-y-4">
+            <TextField
+              label={t("profile.security.current")}
+              type="password"
+              autoComplete="current-password"
+              value={form.current}
+              onChange={(event) => setForm({ ...form, current: event.target.value })}
+              error={errors.current_password}
+              required
+            />
+            <TextField
+              label={t("auth.newPassword")}
+              hint={t("auth.passwordHint")}
+              type="password"
+              autoComplete="new-password"
+              value={form.next}
+              onChange={(event) => setForm({ ...form, next: event.target.value })}
+              error={errors.new_password}
+              required
+            />
+            <TextField
+              label={t("auth.confirmPassword")}
+              type="password"
+              autoComplete="new-password"
+              value={form.confirm}
+              onChange={(event) => setForm({ ...form, confirm: event.target.value })}
+              error={errors.confirm}
+              required
+            />
+            <Button type="submit" loading={busy}>
+              {t("profile.security.changePassword")}
+            </Button>
+          </form>
+        </Card>
+      )}
       <Card>
         <h2 className="mb-3 text-h3">{t("profile.security.account")}</h2>
         <dl className="space-y-3">

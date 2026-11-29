@@ -43,6 +43,7 @@ erDiagram
         string password_hash
         string recovery_code_hash
         bool is_active
+        bool is_demo
         datetime deletion_requested_at
     }
     user_profiles {
@@ -162,6 +163,15 @@ Deleting a user deletes their sessions, profile, consents, assessments (and thro
 them responses, scores, profiles, recommendations), progress, quiz results, badges
 and conversations (`ON DELETE CASCADE`). `audit_logs.user_id` is `SET NULL`
 instead, so the security trail survives without pointing at a person.
+
+## Demo accounts
+
+`users.is_demo` (migration `0002`) marks temporary "Try a demo account" users.
+They are deleted with a single `DELETE FROM users WHERE is_demo AND created_at <
+now() - 24h`; the cascades above remove everything they own. That cleanup runs
+whenever a new demo is created, so no scheduled job is needed. SQLite enforces
+those cascades only when foreign keys are switched on for each connection; the
+app and the tests switch them on, so local behaviour matches PostgreSQL.
 
 ## Indexes
 
