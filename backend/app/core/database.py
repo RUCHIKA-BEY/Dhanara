@@ -5,7 +5,6 @@ from datetime import datetime, timezone
 
 from sqlalchemy import DateTime, create_engine, event
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
-from sqlalchemy.pool import NullPool
 
 from app.core.config import get_settings
 
@@ -58,13 +57,31 @@ def _make_engine():
         enable_sqlite_foreign_keys(sqlite_engine)
         return sqlite_engine
     if settings.is_serverless:
-        # Many short-lived function instances each holding a pool would exhaust
-        # the database's connection limit. Open a connection per request instead
-        # and let the provider's pooled endpoint (Neon "-pooler" URL, Supabase
-        # pooler) do the pooling.
-        return create_engine(url, poolclass=NullPool)
+        return create_engine(url, **serverless_pool_options())
     # pool_pre_ping drops dead connections instead of failing a request with them.
     return create_engine(url, pool_pre_ping=True, pool_size=10, max_overflow=20)
+
+
+def serverless_pool_options() -> dict:
+    """Connection settings for Vercel Functions talking to a hosted pooler.
+
+    A small pool per function instance. Opening a fresh connection for every
+    transaction (NullPool) costs a full TCP + TLS handshake each time; one
+    request that saves 50 times (creating a demo) then spends most of its time
+    connecting and can hit the function timeout. The provider's pooled endpoint
+    (Neon "-pooler", Supabase pooler) accepts thousands of client connections,
+    so a few per instance is safe.
+    """
+    return {
+        "pool_size": 2,
+        "max_overflow": 3,
+        "pool_pre_ping": True,  # Neon suspends idle databases; drop dead connections
+        "pool_recycle": 300,  # and never keep one longer than five minutes
+        # Transaction-mode poolers (Supabase on port 6543, PgBouncer) cannot keep
+        # server-side prepared statements, which psycopg creates automatically for
+        # repeated queries. Turning them off makes every pooler safe.
+        "connect_args": {"prepare_threshold": None},
+    }
 
 
 engine = _make_engine()

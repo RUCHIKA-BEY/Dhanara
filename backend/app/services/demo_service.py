@@ -14,16 +14,19 @@ Demo accounts have no usable password, cannot change one, and are deleted
 from dataclasses import dataclass
 from datetime import timedelta
 
-from sqlalchemy import delete, select
+from fastapi import status
+from sqlalchemy import delete, func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.database import utcnow
+from app.core.dependencies import api_error
 from app.core.security import hash_secret, new_mobile_id, new_session_token
 from app.models import (
     Achievement,
     AIConversation,
+    Question,
     AIMessage,
     FinancialProfile,
     LearningModule,
@@ -203,8 +206,23 @@ def delete_expired_demo_users(db: Session) -> int:
     return result.rowcount or 0
 
 
+def _require_content(db: Session) -> None:
+    """The demo replays the seeded questions and lessons. If the seed script has
+    not been run on this database, say so instead of failing halfway through."""
+    needed_lessons = {(m, l) for m, l, _ in LESSONS_DONE} | {(m, l) for m, l, _, _ in QUIZZES_TAKEN}
+    has_questions = db.scalar(select(func.count()).select_from(Question)) > 0
+    has_lessons = all(_lesson(db, module, lesson) is not None for module, lesson in needed_lessons)
+    if not (has_questions and has_lessons):
+        raise api_error(
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+            "content_missing",
+            "Learning content has not been loaded. Run the seed script (python -m app.seed.run).",
+        )
+
+
 def create_demo_user(db: Session, language: str, ip: str | None) -> User:
     """Create a private demo account with a realistic, engine-generated history."""
+    _require_content(db)
     delete_expired_demo_users(db)
 
     for _ in range(5):  # retry on the (very unlikely) chance of an ID collision
