@@ -25,6 +25,7 @@ export type ApiErrorCode =
   | "validation_error"
   | "rate_limited"
   | "server_error"
+  | "timeout"
   | (string & {});
 
 export class ApiError extends Error {
@@ -111,9 +112,13 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
     }
 
     const data = await response.json().catch(() => ({}));
+    // A 504 without our JSON body comes from the hosting platform: the request
+    // ran longer than the function time limit.
+    const fallbackCode =
+      response.status === 504 ? "timeout" : response.status >= 500 ? "server_error" : "error";
     const error = new ApiError(
       response.status,
-      data.code ?? (response.status >= 500 ? "server_error" : "error"),
+      data.code ?? fallbackCode,
       data.message ?? response.statusText,
       data.fields ?? {},
     );

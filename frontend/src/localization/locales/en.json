@@ -70,7 +70,9 @@
     "assessment_incomplete": "Please answer all the questions first.",
     "copyFailed": "Could not copy. Please write it down instead.",
     "demo_disabled": "The demo is not available right now. Please create an account instead.",
-    "demo_restricted": "This is not available in a demo account."
+    "demo_restricted": "This is not available in a demo account.",
+    "timeout": "The server took too long to respond. Please try again in a moment.",
+    "content_missing": "The learning content has not been loaded on this server yet. Please tell the site owner."
   },
   "validation": {
     "required": "This field is required.",

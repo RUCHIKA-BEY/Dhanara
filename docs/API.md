@@ -120,7 +120,8 @@ rather than numeric ID.
 | Method | Path | Purpose |
 |---|---|---|
 | GET | `/api/localization/{language}` | Supported languages and the content dictionary. Also served at `/api/locales/{language}`. |
-| GET | `/api/health` | Liveness check. |
+| GET | `/api/health` | Liveness check (does not touch the database). |
+| GET | `/api/health/details` | Database reachable, query time, migration version, content loaded, function region, and a plain-language `problems` list. No secrets. |
 
 ## Rate limits (per client IP)
 

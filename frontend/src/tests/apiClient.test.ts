@@ -68,6 +68,14 @@ describe("api client", () => {
     expect(error.fields).toEqual({ password: "too_short" });
   });
 
+  it("reports a platform timeout (504 without our JSON) as a timeout", async () => {
+    fetchMock.mockResolvedValue(
+      new Response("<html>FUNCTION_INVOCATION_TIMEOUT</html>", { status: 504 }),
+    );
+    await expect(api.post("/api/auth/demo")).rejects.toMatchObject({ status: 504, code: "timeout" });
+    expect(fetchMock).toHaveBeenCalledTimes(1); // a POST is never retried
+  });
+
   it("notifies the app on 401 unless told the 401 is expected", async () => {
     const onUnauthorized = vi.fn();
     setUnauthorizedHandler(onUnauthorized);

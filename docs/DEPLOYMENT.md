@@ -25,8 +25,11 @@ same-site, HttpOnly cookie and no CORS setup is needed.
 
 The backend notices it is on Vercel (Vercel sets `VERCEL=1`) and then:
 
-- opens one database connection per request instead of keeping a pool, so many
-  short-lived function instances cannot exhaust the database's connection limit;
+- keeps a small pool of database connections per function instance (2, up to 5),
+  checks each one before use and replaces it after five minutes. Reconnecting
+  for every save made long requests spend most of their time connecting;
+- turns off server-side prepared statements, so it works through any connection
+  pooler, including Supabase's transaction pooler;
 - reads the visitor's IP from Vercel's `X-Forwarded-For` header for rate limiting
   (off Vercel this header is ignored because a client could fake it);
 - refuses to start on SQLite, with a clear error, because Vercel's disk is temporary.
@@ -128,11 +131,28 @@ Remove-Item Env:DATABASE_URL
 The seed command loads the 30 questions, 8 modules, 16 lessons and 7 badges. It
 is safe to run again after you edit the content files.
 
-### 6. Deploy and check
+### 6. Put the function next to the database
+
+Every page makes several database queries, and creating a demo account makes
+about 270. If the function runs on another continent from the database, each one
+waits a fifth of a second and the app becomes slow; the demo can time out.
+
+1. In the Neon console, note the database's region (for example *AWS Asia
+   Pacific (Singapore)*).
+2. In Vercel open **Settings → Functions → Function Region** and pick the region
+   in the same city or the nearest one (for Singapore: `sin1`). Vercel's default
+   is Washington, D.C. (`iad1`).
+3. Redeploy.
+
+### 7. Deploy and check
 
 Trigger a deployment (push a commit, or **Deployments → Redeploy**). Then open:
 
 - `https://your-app.vercel.app/api/health` should return `{"status":"ok"}`
+- `https://your-app.vercel.app/api/health/details` should show `"status": "ok"`.
+  If not, its `problems` list says exactly what to fix (database unreachable,
+  migration missing, content not loaded, or function and database in different
+  regions). It never shows passwords or connection strings.
 - `https://your-app.vercel.app/` should open the language selection screen
 
 Register a test account, take the assessment and complete a lesson. If something
@@ -202,6 +222,8 @@ and browsers would not send it.
 | Every `/api/...` returns 500, logs say `DATABASE_URL is not set to a PostgreSQL database` | No database variable for this environment (often a Preview deployment) | Add `DATABASE_URL` (step 3) and redeploy |
 | Every `/api/...` returns 500 after an update, logs mention `column users.is_demo does not exist` | Code deployed before its migration | Run `alembic upgrade head` (step 5) against the database, then redeploy |
 | "Try a demo account" says the demo is unavailable | `DEMO_ENABLED=false` | Remove the variable or set it to `true`, then redeploy |
+| "Try a demo account" says the server took too long | Function and database in different regions (`/api/health/details` shows a high `query_ms`) | Step 6: match the Function Region to the Neon region, then redeploy |
+| "Try a demo account" says the learning content has not been loaded | The seed script was not run on this database | Run `python -m app.seed.run` with the database URL (step 5) |
 | `/api/...` returns 404 | Root Directory is `frontend`, so the Python function is not part of the deployment | Clear Root Directory |
 | Login works, then every request says "Please log in" | `ENVIRONMENT=production` without HTTPS (only possible off Vercel), or the API is on another domain | Use the Vercel domain over HTTPS; keep the site and API on one domain |
 | A page refresh on `/dashboard` shows Vercel's 404 page | The SPA rewrite is missing | Keep the `"/(.*)" → "/index.html"` rewrite last in `vercel.json` |
@@ -211,7 +233,7 @@ and browsers would not send it.
 | Limit | Effect on Dhanara |
 |---|---|
 | Request body 4.5 MB | Voice recordings are capped at 4 MB, with a friendly error above that |
-| Function timeout (set to 60 s in `vercel.json`) | Plenty for normal requests; slow AI replies time out at 20 s and fall back to demo answers |
+| Function timeout (set to 120 s in `vercel.json`) | Requests take about a second when the function and database share a region; slow AI replies time out at 20 s and fall back to demo answers |
 | Cold starts | The first request after a quiet period can take a second or two longer |
 | Rate limiting is per function instance | Brute force is slowed, not strictly capped; a shared Redis (e.g. Upstash) would make it global |
 | The browser's service worker | Caches only the app shell; after a deploy users get the new version on their next visit |
@@ -224,5 +246,5 @@ locally pass: 77 backend tests, the entrypoint serving the API from the
 repository root, and the build commands from both `vercel.json` files, run in a
 clean copy of the repository with no `node_modules` (also with
 `NODE_ENV=production` set). The app has **not yet run on PostgreSQL** or
-on Vercel itself, so do the step 6 checks on the first deployment, ideally against
+on Vercel itself, so do the step 7 checks on the first deployment, ideally against
 a fresh Neon database before real users arrive.
